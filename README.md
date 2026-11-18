@@ -186,7 +186,7 @@ Any host that runs `npm run fetch && npm run build` and serves `out/`:
 | **Any host** | Build locally or in CI, then upload `out/` |
 
 **Automatic builds:** in the Sketchfront admin panel, **Developer Access → Automatic builds → + Add build hook**, paste
-the host's build hook URL, **Save and build**. A website can have up to 5 build hooks (this starter and others, on
+the host's build hook URL, **Save and build**. A website can have up to 10 build hooks (this starter and others, on
 several hosts); every one is built after each change. On statichost.eu with "Enforce authentication", add its API token
 in the same form.
 
