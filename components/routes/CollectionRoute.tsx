@@ -6,7 +6,7 @@ import type { Json, Route, Site } from '@/lib/snapshot';
 import { readData } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
 import { Banner, Rich } from '@/components/parts';
-import Entries, { familyOf } from '@/components/collections';
+import Entries, { familyContract, familyOf } from '@/components/collections';
 
 export default function CollectionRoute({ route, site, address }: { route: Route; site: Site; address: string }) {
   const data = readData<Json>(route.file, {});
@@ -22,7 +22,7 @@ export default function CollectionRoute({ route, site, address }: { route: Route
   return (
     <>
       <Banner item={data} />
-      <section className={`section collection collection-${family || 'default'}`}>
+      <section className={`section collection collection-${family || 'default'}`} data-opens={familyContract(family).opens}>
         <div className="container">
           <Rich html={data.fullDesc} />
           {categories.length > 0 && (

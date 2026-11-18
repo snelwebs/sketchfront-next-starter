@@ -129,13 +129,14 @@ Every section is wrapped in `<section class="section section-<type> layout-<Layo
 | `form` | Text, contact details and the website's form |
 | anything else | `Generic`: heading, text, photo, items as cards, buttons |
 
-**Page layouts** (`templateLayoutName` of a page): pages that list their own entries show them as cards
-(`showPageEntriesOnCards`, `pageEntriesWithModal`) or as a list of their titles before the sections (the side, top,
-tab and dropdown layouts). Pages with sub-pages (`pageWithSubPages…`) add them as cards. Others show the sections.
+**Collections** by design family (`templateLayoutName` without `StyleN`: `productsStyle2` → `products`): the family's
+contract in `components/routes/contracts.json` names its list design (`BY_TEMPLATE` in `components/collections/index.tsx`):
+`Cards` for blog, services, products and the default; `List` for events, jobs, locations, docs; `Gallery`, `Faq`,
+`People`, `Testimonials`. A design of your own for a family: `BY_FAMILY`.
 
-**Collections** by design family (`templateLayoutName` without `StyleN`: `productsStyle2` → `products`), in
-`components/collections/index.tsx` (`BY_FAMILY`): `Cards` for blog, services, products and the default; `List` for
-events, jobs, locations, docs; `Gallery`, `Faq`, `People`, `Testimonials`.
+**Page layouts** have contracts too (`components/routes/contracts.json` `pages`): how a page's own entries are shown
+(cards or a list) and whether its sub-pages are. `npm run contract -- <LayoutName>` shows Sketchfront's own design of a
+section or collection before you design yours.
 
 **Styles:** `app/globals.css`. The website's colours and fonts arrive as `--primary`, `--secondary`, `--accent`,
 `--neutral`, `--font-body`, `--font-heading`; a colour scheme with a dark background sets `data-background="dark"`.

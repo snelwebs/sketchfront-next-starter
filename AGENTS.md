@@ -42,7 +42,8 @@ You will most often be asked to **design templates**: a section design, a page o
 
 1. Read `docs/TEMPLATE_GUIDE.md`, then the content you design for: `snapshot/<lang>/page/sections/<id>.json` and
    `snapshot/<lang>/page/section/<id>.json`.
-2. List the fields the section type carries (guide, section 3) and decide where each goes.
+2. List the fields the section type carries (guide, section 3) and look up Sketchfront's own design you are designing
+   for: `npm run contract -- <LayoutName>`. Then decide where each field goes.
 3. Write the component, register it, write its contract.
 4. Check:
 
@@ -54,6 +55,12 @@ You will most often be asked to **design templates**: a section design, a page o
    ```
 
 5. Look at it: `npm run dev`, phone and desktop, light and dark.
+
+## Page and collection layouts
+
+- A page layout's contract (`pages`: how its entries and sub-pages are shown) and a collection family's (`collections`:
+  its list design, whether entries open or show in place) are data, next to the section contracts. A new page layout
+  or family gets its entry there; never leave a page's entries, sub-pages or a collection's entries out.
 
 ## Done means
 

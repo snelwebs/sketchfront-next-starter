@@ -1,8 +1,8 @@
 /**
- * A page: its sections in order. Page layouts (templateLayoutName) that list the page's own entries add them: as cards
- * (showPageEntriesOnCards, pageEntriesWithModal), else as a list of their titles before the sections (the side, top,
- * tab and dropdown layouts). Layouts that list sub-pages (pageWithSubPages…) add them as cards. A page whose first
- * section is not a header gets a title banner (not the home page).
+ * A page: its sections in order. The page layout's contract (templateLayoutName in ./contracts.json "pages", else
+ * "default") says how the page's own entries are shown (cards after the sections, or a list of their titles before
+ * them; never left out) and whether its sub-pages are shown as cards. A page whose first section is not a header gets
+ * a title banner (not the home page). docs/TEMPLATE_GUIDE.md, section 4.
  */
 import type { Json, Route, Site } from '@/lib/snapshot';
 import { readData } from '@/lib/snapshot';
@@ -10,6 +10,10 @@ import { pageHref, plain, shown, text } from '@/lib/content';
 import { Banner, Photo, Rich } from '@/components/parts';
 import Section from '@/components/sections';
 import Entries from '@/components/collections';
+import contracts from './contracts.json';
+
+type PageContract = { entries: 'cards' | 'list'; subPages: 'cards' | 'none'; sectionNav?: boolean };
+const PAGES = contracts.pages as unknown as Record<string, PageContract>;
 
 export default function PageRoute({ route, site, address }: { route: Route; site: Site; address: string }) {
   const page = readData<Json>(route.file, {});
@@ -17,11 +21,13 @@ export default function PageRoute({ route, site, address }: { route: Route; site
   const layout = String(page.templateLayoutName ?? '');
   const isHome = address === (site.prefix || '/');
   const entries = route.entries ? readData<Json>(route.entries, {}).results ?? [] : [];
-  const asCards = ['showPageEntriesOnCards', 'pageEntriesWithModal'].includes(layout);
-  const subPages = layout.startsWith('pageWithSubPages') ? childPages(site, address) : [];
+  const contract = PAGES[layout] ?? PAGES.default;
+  const asCards = contract.entries === 'cards';
+  const subPages = contract.subPages === 'cards' ? childPages(site, address) : [];
 
   return (
     <>
+      <template data-page-contract={layout || 'default'} data-entries={contract.entries} data-sub-pages={contract.subPages} />
       {!isHome && sections[0]?.subsectionType !== 'headers' && <Banner item={page} />}
       {entries.length > 0 && !asCards && (
         <section className="section entry-nav-section">
