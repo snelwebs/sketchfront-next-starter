@@ -102,6 +102,12 @@ export const BY_LAYOUT = { FeaturesStyle20: MyFeatures };   // one design of the
 // or change BY_TYPE.features_or_services to restyle every features section
 ```
 
+Every type but tabs has **design variants** (call to action: card, split; about: story; team: cards; steps: timeline,
+split; features: rows, icons; testimonials: featured, list; header: split, centred, cards; FAQ: columns, split; logos &
+stats: band; projects: rows; content: aside, note; form: centred, photo) in `components/sections/variants/`, and 149 of
+Sketchfront's designs are mapped to their closest variant in `components/sections/variants.json` (`BY_VARIANT`; the
+same map as the Hugo starter). A component in `BY_LAYOUT` wins over the map.
+
 …and its contract in `components/sections/contracts.json` (what it shows; the build stops without one):
 
 ```json

@@ -29,8 +29,9 @@ You will most often be asked to **design templates**: a section design, a page o
 
 ## Always
 
-- Register a new section component in `components/sections/index.tsx` (`BY_TYPE` or, for one of the website's layouts,
-  `BY_LAYOUT`) **and** give it a contract under the same key in `components/sections/contracts.json`: what it shows
+- Register a new section component in `components/sections/index.tsx` (`BY_TYPE`; for one of the website's layouts
+  `BY_LAYOUT`; for a family of layouts a variant in `BY_VARIANT`, mapped in `components/sections/variants.json`) **and**
+  give it a contract under the same key in `components/sections/contracts.json`: what it shows
   (`section`, `items`) and, for a list section, `requiresAny`. The build stops without one.
 - Use the helpers: `text`, `plain`, `image`, `has`, `shown`, `href`, `pageHref`, `safeHtml` (`lib/content.ts`) and the
   parts `Heading`, `Rich`, `Buttons`, `Facts`, `Photo`, `Card`, `Banner` (`components/parts.tsx`).

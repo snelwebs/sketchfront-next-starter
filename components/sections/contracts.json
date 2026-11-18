@@ -227,5 +227,362 @@
       "facts"
     ],
     "requiresAny": []
+  },
+  "cta/card": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "cta/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "about_or_contacts/story": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "facts",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "links"
+    ],
+    "requiresAny": []
+  },
+  "teams/cards": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "how_does_works/timeline": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "how_does_works/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "features_or_services/rows": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": []
+  },
+  "features_or_services/icons": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": []
+  },
+  "testimonials_or_reviews/featured": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "testimonials_or_reviews/list": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "headers/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "headers/centered": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "headers/cards": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "faq/columns": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "details|description"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "faq/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "links",
+      "image",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "details|description"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "logo_clouds_stats/band": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "facts",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "image",
+      "subtitle|description"
+    ],
+    "requiresAny": [
+      "items",
+      "facts"
+    ]
+  },
+  "portfolio_or_projects/rows": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "content/aside": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "details|description"
+    ],
+    "requiresAny": []
+  },
+  "content/note": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "description|details"
+    ],
+    "requiresAny": []
+  },
+  "form/centered": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "form"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "form/photo": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "image",
+      "form"
+    ],
+    "items": [],
+    "requiresAny": []
   }
 }
