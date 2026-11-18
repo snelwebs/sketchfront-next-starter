@@ -181,7 +181,7 @@ Any host that runs `npm run fetch && npm run build` and serves `out/`:
 |---|---|
 | **Vercel** | Import the repository (framework Next.js). Build command `npm run fetch && npm run build`. Environment variables `SKETCHFRONT_SITE`, `SITE_URL` (and `SKETCHFRONT_CONTENT_KEY`, if needed). Build hook: Settings → Git → Deploy Hooks |
 | **Netlify** | Import the repository; `netlify.toml` sets the build. Environment variables as above. Build hook: Site configuration → Build & deploy → Build hooks |
-| **Cloudflare Pages** | Connect the repository. Build command `npm run fetch && npm run build`, output `out`, environment `NODE_VERSION=22` and the variables above. Build hook: Settings → Builds → Deploy hooks |
+| **Cloudflare Pages** | Workers & Pages → Create → **Continue to Pages** → connect the repository, framework preset None. Build command `npm run fetch && npm run build`, output `out`, environment `NODE_VERSION=22` and the variables above. Build hook: Settings → Builds → Deploy hooks |
 | **statichost.eu** (EU) | Connect the repository; `statichost.yml` sets the build (`node:22`, `npm ci && npm run fetch && npm run build`, `out`). In the dashboard choose Docker, not a preset. Variables as above. Build hook: `https://builder.statichost.eu/<site name>` |
 | **Any host** | Build locally or in CI, then upload `out/` |
 
@@ -192,7 +192,8 @@ in the same form.
 
 ## Where it runs
 
-Tested end to end with automatic builds: statichost.eu, Vercel and Netlify. Cloudflare Pages follows its usual setup (set `SITE_URL` there).
+Tested end to end with automatic builds: statichost.eu, Vercel, Netlify and Cloudflare Pages (create it with "Continue
+to Pages", framework preset None, and set `SITE_URL` there).
 
 ## Limits
 
