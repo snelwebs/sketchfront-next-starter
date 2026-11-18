@@ -190,9 +190,14 @@ the host's build hook URL, **Save and build**. A website can have up to 5 build 
 several hosts); every one is built after each change. On statichost.eu with "Enforce authentication", add its API token
 in the same form.
 
+## Where it runs
+
+Tested end to end with automatic builds: statichost.eu, Vercel and Netlify. Cloudflare Pages follows its usual setup (set `SITE_URL` there).
+
 ## Limits
 
-- One design per section type and per collection family; the Sketchfront-hosted website has many more.
+- A few designs per section type (21 variants, every Sketchfront design mapped to one) and one per collection family;
+  the Sketchfront-hosted website has 156.
 - Icons named in the content (e.g. `calendar-check`) are not drawn.
 - Photos stay at their addresses (the website's CDN, Pexels, Unsplash): `images.unoptimized` is on.
 - Google Fonts load from Google: self-host them if your privacy policy requires it.
