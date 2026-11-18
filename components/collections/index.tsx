@@ -1,0 +1,137 @@
+/**
+ * A collection's entries (or a page's own entries) in the collection's design family: its templateLayoutName without
+ * the "StyleN" ("blogStyle3" → "blog"). To change how a family looks, change its component in BY_FAMILY; to add one,
+ * add its family name.
+ */
+import type { ComponentType } from 'react';
+import type { Json, Site } from '@/lib/snapshot';
+import { pageHref, plain, text } from '@/lib/content';
+import { Photo, Rich } from '@/components/parts';
+
+export type EntriesProps = {
+  entries: Json[];
+  site: Site;
+  /** "entry" (a collection's) or "page-entry" (a page's own): how their addresses are found. */
+  kind: 'entry' | 'page-entry';
+};
+
+const addressOf = (site: Site, kind: string, entry: Json) => pageHref(site.byId[`${kind}-${entry.id}`] ?? '');
+
+/** Cards: photo, eyebrow, title, a line (blog, services, products, and the default). */
+export function Cards({ entries, site, kind }: EntriesProps) {
+  return (
+    <div className="grid cards">
+      {entries.map((entry) => (
+        <a key={entry.id} className="card link-card" href={addressOf(site, kind, entry)}>
+          <Photo item={entry} />
+          <div className="card-body">
+            {text(entry.subTitle) && <p className="eyebrow">{text(entry.subTitle)}</p>}
+            <h3>{text(entry.title)}</h3>
+            {plain(entry.shortDesc) && <p>{plain(entry.shortDesc, 180)}</p>}
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** A list with the key line of each (events, jobs, locations, docs). */
+export function List({ entries, site, kind }: EntriesProps) {
+  return (
+    <ul className="entry-list">
+      {entries.map((entry) => (
+        <li key={entry.id}>
+          <a href={addressOf(site, kind, entry)}>
+            <h3>{text(entry.title)}</h3>
+            {text(entry.subTitle) && <p className="eyebrow">{text(entry.subTitle)}</p>}
+            {plain(entry.shortDesc) && <p>{plain(entry.shortDesc, 220)}</p>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A photo grid with captions. */
+export function Gallery({ entries, site, kind }: EntriesProps) {
+  return (
+    <div className="grid gallery">
+      {entries.map((entry) => (
+        <a key={entry.id} className="gallery-item" href={addressOf(site, kind, entry)}>
+          <Photo item={entry} />
+          <span>{text(entry.title)}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** Questions that open to their answer. */
+export function Faq({ entries }: EntriesProps) {
+  return (
+    <div className="accordion">
+      {entries.map((entry) => (
+        <details key={entry.id}>
+          <summary>{text(entry.title)}</summary>
+          <Rich html={text(entry.fullDesc) ? entry.fullDesc : entry.shortDesc} />
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/** People: portrait, name, role. */
+export function People({ entries, site, kind }: EntriesProps) {
+  return (
+    <div className="grid people">
+      {entries.map((entry) => (
+        <a key={entry.id} className="person" href={addressOf(site, kind, entry)}>
+          <Photo item={entry} />
+          <h3>{text(entry.title)}</h3>
+          {text(entry.subTitle) && <p className="muted">{text(entry.subTitle)}</p>}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** Quotes. */
+export function Testimonials({ entries }: EntriesProps) {
+  return (
+    <div className="grid quotes">
+      {entries.map((entry) => (
+        <figure key={entry.id} className="quote">
+          <blockquote>{plain(entry.shortDesc || entry.fullDesc)}</blockquote>
+          <figcaption>
+            <strong>{text(entry.title)}</strong>
+            {text(entry.subTitle) && <span>{text(entry.subTitle)}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export const BY_FAMILY: Record<string, ComponentType<EntriesProps>> = {
+  blog: Cards,
+  services: Cards,
+  products: Cards,
+  events: List,
+  jobs: List,
+  locations: List,
+  docs: List,
+  gallery: Gallery,
+  faq: Faq,
+  people: People,
+  testimonials: Testimonials,
+};
+
+/** The design family of a collection's templateLayoutName: "blogStyle3" → "blog". */
+export function familyOf(design: unknown): string {
+  return String(design ?? '').replace(/Style\d+$/i, '').toLowerCase();
+}
+
+export default function Entries(props: EntriesProps & { family?: string }) {
+  const Component = BY_FAMILY[props.family ?? ''] ?? Cards;
+  return <Component entries={props.entries} site={props.site} kind={props.kind} />;
+}
