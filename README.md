@@ -42,7 +42,7 @@ Requirements: Node.js 20.9 or later.
 |---|---|---|
 | `SKETCHFRONT_SITE` | The website's Sketchfront address or custom domain, e.g. `mysite.sketchfront.website` | `npm run fetch`, the forms |
 | `SKETCHFRONT_CONTENT_KEY` | A content key, only if the website requires one (below) | `npm run fetch` only |
-| `SITE_URL` | Where the site will be published, e.g. `https://www.example.com` (canonical links, `sitemap.xml`) | the build |
+| `SITE_URL` | Where the site will be published, e.g. `https://www.example.com` (canonical links, `sitemap.xml`). Optional on Vercel and Netlify: without it the build uses the project's production address (`VERCEL_PROJECT_PRODUCTION_URL`, Netlify's `URL`) | the build |
 | `SKETCHFRONT_API` | The Websites API (default `https://websites.sketchfront.io/api/websites/v1`) | `npm run fetch`, the forms |
 | `SKETCHFRONT_SNAPSHOT` | The snapshot folder (default `snapshot`) | `npm run fetch`, the build |
 

@@ -4,10 +4,23 @@ import type { Json, Site } from './snapshot';
 import { addressIn, readData } from './snapshot';
 import { pageHref, plain, text } from './content';
 
-/** Where the site will be published (SITE_URL), for canonical links and the sitemap; null when not set. */
+/**
+ * Where the site is published, for canonical links and the sitemap: SITE_URL, else what the host tells the build
+ * (Vercel: VERCEL_PROJECT_PRODUCTION_URL, the project's production domain; Netlify: URL, the site's main address);
+ * null when none is known.
+ */
 export function siteUrl(): string | null {
-  const url = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
-  return /^https?:\/\//i.test(url) ? url : null;
+  const host = (name: string) => (process.env[name] || '').trim();
+  const candidates = [
+    host('SITE_URL'),
+    host('VERCEL_PROJECT_PRODUCTION_URL') && `https://${host('VERCEL_PROJECT_PRODUCTION_URL').replace(/^https?:\/\//i, '')}`,
+    host('NETLIFY') === 'true' ? host('URL') : '',
+  ];
+  for (const candidate of candidates) {
+    const url = (candidate || '').replace(/\/+$/, '');
+    if (/^https?:\/\/[^\s/]+/i.test(url)) return url;
+  }
+  return null;
 }
 
 export function pageMetadata(site: Site, address: string): Metadata {
