@@ -7,3 +7,63 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Instructions for AI agents: the Sketchfront Next.js starter
+
+This project builds a Sketchfront website as a static Next.js site from its content (Sketchfront is the headless CMS).
+You will most often be asked to **design templates**: a section design, a page or collection layout. Read
+`docs/TEMPLATE_GUIDE.md` before you start; it is the rulebook. `README.md` explains the project.
+
+## Never
+
+- Never write business text into a component: no slogans, headings, labels, names, numbers, claims or sample content.
+  Every visible word comes from the content; a component adds layout, neutral decoration and the few interface words
+  that exist already.
+- Never drop content. If your component does not show a field, leave it out of its contract: `Extras` shows it. Do not
+  hide it with CSS.
+- Never invent content for empty fields or lists; never change the content's order.
+- Never read the content key in app code, never make it `NEXT_PUBLIC_…`, never fetch the content API from the browser.
+  Only `scripts/fetch-snapshot.mjs` reads `SKETCHFRONT_CONTENT_KEY`.
+- Never add a server feature (API routes, middleware, revalidation) without being asked: the starter is a static export.
+- Never edit or commit `snapshot/`.
+
+## Always
+
+- Register a new section component in `components/sections/index.tsx` (`BY_TYPE` or, for one of the website's layouts,
+  `BY_LAYOUT`) **and** give it a contract under the same key in `components/sections/contracts.json`: what it shows
+  (`section`, `items`) and, for a list section, `requiresAny`. The build stops without one.
+- Use the helpers: `text`, `plain`, `image`, `has`, `shown`, `href`, `pageHref`, `safeHtml` (`lib/content.ts`) and the
+  parts `Heading`, `Rich`, `Buttons`, `Facts`, `Photo`, `Card`, `Banner` (`components/parts.tsx`).
+- Server components by default; `'use client'` only for interaction (see `Tabs.tsx`, `CmsForm.tsx`).
+- Use the theme's CSS variables, check light and dark, phone (360 px) and desktop, every item count, with and without
+  photos.
+
+## Workflow
+
+1. Read `docs/TEMPLATE_GUIDE.md`, then the content you design for: `snapshot/<lang>/page/sections/<id>.json` and
+   `snapshot/<lang>/page/section/<id>.json`.
+2. List the fields the section type carries (guide, section 3) and decide where each goes.
+3. Write the component, register it, write its contract.
+4. Check:
+
+   ```bash
+   npm run typecheck
+   npm run build                       # SKETCHFRONT_SNAPSHOT=<folder> for another website
+   npm run check
+   npm run check:content               # --snapshot <folder> for another website
+   ```
+
+5. Look at it: `npm run dev`, phone and desktop, light and dark.
+
+## Done means
+
+- Typecheck, build, `check` and `check:content` pass with no "missing" lines, on at least two websites.
+- No business text added; the contract is true; the guide's checklist (section 10) is met.
+- Report what changed, which websites you checked, and the notes `check:content` gave.
+
+## Pitfalls seen before
+
+- `logo_clouds_stats` may carry its figures in `textGroups` (facts), not items.
+- Steps, questions and projects have item subtitles; show them.
+- A list section without items (testimonials) is left out by its contract (`requiresAny`), not shown empty.
+- Texts for one business ("care", "pets") in a starter component.

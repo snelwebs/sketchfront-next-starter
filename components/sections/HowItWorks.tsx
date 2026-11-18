@@ -10,6 +10,7 @@ export default function HowItWorks({ section, site }: SectionProps) {
       <ol className="steps">
         {shown(section.subMenu).map((item, i) => (
           <li key={item.id ?? i}>
+            {text(item.subTitle) && <p className="eyebrow">{text(item.subTitle)}</p>}
             <h3>{text(item.title)}</h3>
             {plain(item.shortDesc) && <p>{plain(item.shortDesc)}</p>}
           </li>

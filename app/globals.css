@@ -134,6 +134,9 @@ p { margin: 0 0 1em; }
 .gallery-item { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; }
 .gallery-item img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 .gallery-item span, .gallery-item figcaption { display: block; padding: 0.6rem 0.2rem; font-weight: 600; }
+.gallery-item figcaption .eyebrow { margin-bottom: 0.2rem; font-size: 0.75rem; }
+.gallery-item figcaption strong { display: block; }
+.gallery-item figcaption .caption-text { display: block; padding: 0.25rem 0 0; font-weight: 400; color: var(--muted); font-size: 0.92rem; }
 
 .people { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); text-align: center; }
 .person { color: inherit; text-decoration: none; }
@@ -216,3 +219,6 @@ p { margin: 0 0 1em; }
 .tabs .tab-panel + .tab-panel { margin-top: 2rem; }
 .tabs .tab-list ~ .tab-panel { margin-top: 0; }
 .notice { padding: var(--space) 0; }
+
+/* The content a section's component does not show (components/sections/Extras.tsx). */
+.section-extras { margin-top: 2rem; }

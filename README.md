@@ -31,6 +31,7 @@ npm run fetch                   # → snapshot/
 npm run dev                     # http://localhost:3000
 npm run build                   # → out/
 npm run check                   # every address built, no broken links, no keys or secrets in out/
+npm run check:content           # nothing the owner wrote is missing from the built pages
 ```
 
 Requirements: Node.js 20.9 or later.
@@ -101,6 +102,12 @@ export const BY_LAYOUT = { FeaturesStyle20: MyFeatures };   // one design of the
 // or change BY_TYPE.features_or_services to restyle every features section
 ```
 
+…and its contract in `components/sections/contracts.json` (what it shows; the build stops without one):
+
+```json
+"FeaturesStyle20": { "section": ["title", "subtitle", "description", "items"], "items": ["title", "description", "image"], "requiresAny": ["items"] }
+```
+
 A section component receives `{ section, site }`: the section as the API gives it (`title`, `subTitle`, `shortDesc`,
 `fullDesc`, `subMenu` items, `linkGroups` buttons, `textGroups` facts, `featureImage`…) and the website in that language.
 Every section is wrapped in `<section class="section section-<type> layout-<LayoutName>">`, for CSS only.
@@ -142,6 +149,15 @@ import { getSite, readData } from '@/lib/snapshot';
 const site = getSite('en');                       // settings, navigation, routes, byId['page-12'] → address
 const page = readData(site.routes['/about']?.file, {});
 ```
+
+## Templates: contracts and checks
+
+Every section component has a **contract** (`components/sections/contracts.json`, same key as in the registry): the
+fields it shows. What a component does not show is rendered below it (`components/sections/Extras.tsx`), so nothing the
+owner wrote goes missing; a list section without items (testimonials, FAQ, team…) is left out. `npm run check:content`
+compares every built page with the snapshot and fails when content is missing. Design rules, the contract format, page
+and collection layouts and a checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**. Instructions for AI
+agents: [AGENTS.md](AGENTS.md).
 
 ## Static export, or a server
 

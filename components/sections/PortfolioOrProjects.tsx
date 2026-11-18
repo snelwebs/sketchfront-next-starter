@@ -1,4 +1,4 @@
-import { shown, text } from '@/lib/content';
+import { plain, shown, text } from '@/lib/content';
 import { Heading, Photo } from '@/components/parts';
 import type { SectionProps } from './types';
 
@@ -11,7 +11,11 @@ export default function PortfolioOrProjects({ section }: SectionProps) {
         {shown(section.subMenu).map((item, i) => (
           <figure key={item.id ?? i} className="gallery-item">
             <Photo item={item} />
-            {text(item.title) && <figcaption>{text(item.title)}</figcaption>}
+            <figcaption>
+              {text(item.subTitle) && <span className="eyebrow">{text(item.subTitle)}</span>}
+              {text(item.title) && <strong>{text(item.title)}</strong>}
+              {plain(item.shortDesc || item.fullDesc) && <span className="caption-text">{plain(item.shortDesc || item.fullDesc)}</span>}
+            </figcaption>
           </figure>
         ))}
       </div>

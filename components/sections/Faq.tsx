@@ -11,6 +11,7 @@ export default function Faq({ section, site }: SectionProps) {
         {shown(section.subMenu).map((item, i) => (
           <details key={item.id ?? i}>
             <summary>{text(item.title)}</summary>
+            {text(item.subTitle) && <p className="eyebrow">{text(item.subTitle)}</p>}
             <Rich html={item.fullDesc || item.shortDesc} />
           </details>
         ))}

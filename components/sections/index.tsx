@@ -1,9 +1,11 @@
 /**
- * One section of a page, by its type (subsectionType), wrapped in
- * <section class="section section-<type> layout-<LayoutName>">.
+ * One section of a page. The component, first found: BY_LAYOUT[layoutName] (a design of your own for one of the
+ * website's layouts, e.g. "FeaturesStyle20"), BY_TYPE[subsectionType], Generic.
  *
- * To give a design of its own (the website's layoutName, e.g. "FeaturesStyle20"), add a component to BY_LAYOUT: it is
- * used instead of the type's. To change a type for every design, change its component in BY_TYPE.
+ * Every component has a contract in contracts.json (same key): what it shows. The section is left out when the
+ * contract requires content it does not have (requiresAny), as Sketchfront's own website does; a <template> marker
+ * records why (for npm run check:content). Otherwise the component is followed by Extras: the content it does not
+ * show. Wrapped in <section class="section section-<type> layout-<LayoutName>">. docs/TEMPLATE_GUIDE.md.
  */
 import type { ComponentType } from 'react';
 import AboutOrContacts from './AboutOrContacts';
@@ -20,7 +22,13 @@ import PortfolioOrProjects from './PortfolioOrProjects';
 import TabsSection from './TabsSection';
 import Teams from './Teams';
 import Testimonials from './Testimonials';
+import Extras from './Extras';
+import contracts from './contracts.json';
+import { has } from '@/lib/content';
 import type { SectionProps } from './types';
+
+export type Contract = { section: string[]; items: string[]; requiresAny: string[] };
+const CONTRACTS = contracts as unknown as Record<string, Contract>;
 
 export const BY_TYPE: Record<string, ComponentType<SectionProps>> = {
   headers: Headers,
@@ -44,10 +52,17 @@ export const BY_LAYOUT: Record<string, ComponentType<SectionProps>> = {};
 export default function Section({ section, site }: SectionProps) {
   const type = String(section.subsectionType || 'generic');
   const layout = String(section.layoutName || 'default');
+  const key = BY_LAYOUT[layout] ? layout : BY_TYPE[type] ? type : 'generic';
   const Component = BY_LAYOUT[layout] ?? BY_TYPE[type] ?? Generic;
+  const contract = CONTRACTS[key];
+  if (!contract) throw new Error(`No contract for the section component "${key}": add it to components/sections/contracts.json (docs/TEMPLATE_GUIDE.md).`);
+  if (contract.requiresAny.length && !contract.requiresAny.some((field) => has(section, field))) {
+    return <template data-hidden-section={String(section.id)} data-template={key} data-reason={`needs ${contract.requiresAny.join(' or ')}`} />;
+  }
   return (
-    <section className={`section section-${type} layout-${layout}`} id={`section-${section.id}`}>
+    <section className={`section section-${type} layout-${layout}`} id={`section-${section.id}`} data-template={key}>
       <Component section={section} site={site} />
+      <Extras section={section} site={site} shows={contract.section} />
     </section>
   );
 }

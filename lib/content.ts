@@ -97,3 +97,24 @@ export function shown<T extends Json>(items: unknown): T[] {
 export function tel(value: string): string {
   return value.replace(/[^+0-9]/g, '');
 }
+
+/** The field words of the template contracts (components/sections/contracts.json, docs/TEMPLATE_GUIDE.md). */
+export type Field = 'title' | 'subtitle' | 'description' | 'details' | 'image' | 'icon' | 'links' | 'facts' | 'items' | 'form';
+
+/** Whether a section or item has content for a field word. Sample content (placeholders, Lorem ipsum) does not count. */
+export function has(item: Json | null | undefined, field: string): boolean {
+  if (!item) return false;
+  switch (field) {
+    case 'title': return !!text(item.title);
+    case 'subtitle': return !!text(item.subTitle);
+    case 'description': return !!plain(item.shortDesc);
+    case 'details': return !!plain(item.fullDesc);
+    case 'image': return !!image(item);
+    case 'icon': return !!text(item.icon);
+    case 'items': return shown(item.subMenu).length > 0;
+    case 'form': return !!String(item.formGroup ?? '').trim();
+    case 'links': return Object.values((item.linkGroups ?? {}) as Record<string, Json>).some((link) => text(link?.linkTitle) && link?.linkUrl);
+    case 'facts': return Object.values((item.textGroups ?? {}) as Record<string, Json>).some((row) => text(row?.value));
+    default: return false;
+  }
+}
