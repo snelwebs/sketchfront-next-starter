@@ -8,11 +8,11 @@ import type { Json, Route, Site } from '@/lib/snapshot';
 import { readData } from '@/lib/snapshot';
 import { pageHref, plain, shown, text } from '@/lib/content';
 import { Banner, Photo, Rich } from '@/components/parts';
-import Section from '@/components/sections';
+import Section, { chooseSection } from '@/components/sections';
 import Entries from '@/components/collections';
 import contracts from './contracts.json';
 
-type PageContract = { entries: 'cards' | 'list'; subPages: 'cards' | 'none'; sectionNav?: boolean };
+type PageContract = { entries: 'cards' | 'list'; subPages: 'cards' | 'none'; sectionNav?: 'left' | 'right' | 'chapters' };
 const PAGES = contracts.pages as unknown as Record<string, PageContract>;
 
 export default function PageRoute({ route, site, address }: { route: Route; site: Site; address: string }) {
@@ -27,7 +27,7 @@ export default function PageRoute({ route, site, address }: { route: Route; site
 
   return (
     <>
-      <template data-page-contract={layout || 'default'} data-entries={contract.entries} data-sub-pages={contract.subPages} />
+      <template data-page-contract={layout || 'default'} data-entries={contract.entries} data-sub-pages={contract.subPages} data-section-nav={contract.sectionNav ?? 'none'} />
       {!isHome && sections[0]?.subsectionType !== 'headers' && <Banner item={page} />}
       {entries.length > 0 && !asCards && (
         <section className="section entry-nav-section">
@@ -45,7 +45,7 @@ export default function PageRoute({ route, site, address }: { route: Route; site
       {text(page.fullDesc) && (
         <section className="section"><div className="container narrow"><Rich html={page.fullDesc} /></div></section>
       )}
-      {sections.map((section) => <Section key={section.id} section={section} site={site} />)}
+      <SectionsWithNav sections={sections} site={site} nav={contract.sectionNav} label={text(page.title) || text(site.settings.siteName)} />
       {entries.length > 0 && asCards && (
         <section className="section"><div className="container"><Entries entries={entries} site={site} kind="page-entry" /></div></section>
       )}
@@ -76,4 +76,32 @@ function childPages(site: Site, address: string): { address: string; data: Json 
   return Object.entries(site.routes)
     .filter(([child, route]) => route.kind === 'page' && child.startsWith(base) && !child.slice(base.length).includes('/'))
     .map(([child, route]) => ({ address: child, data: readData<Json>(route.file, {}) }));
+}
+
+/**
+ * The sections, with the page layout's section navigation when its contract has one (left, right, chapters): every
+ * shown section with a title, linking to it. Without one (or with fewer than two to list), the sections alone.
+ */
+function SectionsWithNav({ sections, site, nav, label }: { sections: Json[]; site: Site; nav?: 'left' | 'right' | 'chapters'; label: string }) {
+  const listed = nav ? sections.filter((section) => text(section.title) && chooseSection(section).show) : [];
+  if (listed.length < 2) return <>{sections.map((section) => <Section key={section.id} section={section} site={site} />)}</>;
+  return (
+    <div className={`v-with-nav v-with-nav-${nav}`}>
+      <aside className="v-section-nav">
+        <nav aria-label={label}>
+          <ol>
+            {listed.map((section, i) => (
+              <li key={section.id}>
+                <a href={`#section-${section.id}`}>
+                  {nav === 'chapters' && <span className="v-chapter" aria-hidden="true">{i + 1}</span>}
+                  <span>{text(section.title)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+      <div className="v-with-nav-main">{sections.map((section) => <Section key={section.id} section={section} site={site} />)}</div>
+    </div>
+  );
 }

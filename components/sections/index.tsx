@@ -86,7 +86,8 @@ const VARIANTS = (variantMap as { variants: Record<string, string> }).variants;
 /** Your own designs by the website's layout name, e.g. { FeaturesStyle20: MyFeatures }: used before the variants. */
 export const BY_LAYOUT: Record<string, ComponentType<SectionProps>> = {};
 
-export default function Section({ section, site }: SectionProps) {
+/** Which component draws a section, its contract, and whether the section is shown (also used by the page's section navigation). */
+export function chooseSection(section: SectionProps['section']) {
   const type = String(section.subsectionType || 'generic');
   const layout = String(section.layoutName || 'default');
   const variant = VARIANTS[layout.toLowerCase()];
@@ -94,7 +95,13 @@ export default function Section({ section, site }: SectionProps) {
   const Component = BY_LAYOUT[layout] ?? BY_VARIANT[key] ?? BY_TYPE[type] ?? Generic;
   const contract = CONTRACTS[key];
   if (!contract) throw new Error(`No contract for the section component "${key}": add it to components/sections/contracts.json (docs/TEMPLATE_GUIDE.md).`);
-  if (contract.requiresAny.length && !contract.requiresAny.some((field) => has(section, field))) {
+  const show = !contract.requiresAny.length || contract.requiresAny.some((field) => has(section, field));
+  return { type, layout, key, Component, contract, show };
+}
+
+export default function Section({ section, site }: SectionProps) {
+  const { type, layout, key, Component, contract, show } = chooseSection(section);
+  if (!show) {
     return <template data-hidden-section={String(section.id)} data-template={key} data-reason={`needs ${contract.requiresAny.join(' or ')}`} />;
   }
   return (
