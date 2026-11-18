@@ -1,40 +1,27 @@
-/** The footer: its title and text (settings.footer), the contact details, social links, legal pages. */
-import type { Site } from '@/lib/snapshot';
-import { href, tel, text } from '@/lib/content';
-import { Rich } from './parts';
+/**
+ * The footer. Its design follows the website's footer layout (settings.footer.layoutName): your own component for that
+ * layout (BY_FOOTER_LAYOUT), else its design variant in components/sections/variants.json (footers/<variant>), else
+ * the columns. Every design reads footerData(). Same choice as the Hugo starter's partials/footer.html.
+ */
+import type { ComponentType } from 'react';
+import type { Json, Site } from '@/lib/snapshot';
+import variantMap from './sections/variants.json';
+import { footerData } from './footers/data';
+import { FooterBar, FooterCentered, FooterColumns, FooterContact, type FooterProps } from './footers/designs';
+
+/** Your own footers by the website's footer layout name, e.g. { FooterStyle4: MyFooter }. */
+export const BY_FOOTER_LAYOUT: Record<string, ComponentType<FooterProps>> = {};
+
+const BY_FOOTER_VARIANT: Record<string, ComponentType<FooterProps>> = {
+  'footers/centered': FooterCentered,
+  'footers/bar': FooterBar,
+  'footers/contact': FooterContact,
+};
+
+const VARIANTS = (variantMap as { variants: Record<string, string> }).variants;
 
 export default function Footer({ site }: { site: Site }) {
-  const s = site.settings;
-  const footer = s.footer ?? {};
-  const siteName = text(s.siteName) || site.website;
-  const social = Object.entries((s.siteSocialLinks ?? {}) as Record<string, string>).filter(([, url]) => /^https?:\/\//i.test(String(url ?? '')));
-  const legal: { title: string; path: string }[] = Array.isArray(s.legalPages) ? s.legalPages : [];
-  return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
-        <div>
-          <p className="footer-title">{text(footer.title) || siteName}</p>
-          <Rich html={footer.shortDesc} />
-        </div>
-        <div>
-          {text(s.siteEmail) && <p><a href={`mailto:${text(s.siteEmail)}`}>{text(s.siteEmail)}</a></p>}
-          {text(s.sitePhone) && <p><a href={`tel:${tel(text(s.sitePhone))}`}>{text(s.sitePhone)}</a></p>}
-          {text(s.siteAddress) && <p>{text(s.siteAddress)}</p>}
-          {social.length > 0 && (
-            <ul className="social">
-              {social.map(([name, url]) => <li key={name}><a href={url} rel="noopener">{name.charAt(0).toUpperCase() + name.slice(1)}</a></li>)}
-            </ul>
-          )}
-        </div>
-        <div>
-          {legal.length > 0 && (
-            <ul className="legal">
-              {legal.map((page) => <li key={page.path}><a href={href(page.path, site.prefix)}>{text(page.title)}</a></li>)}
-            </ul>
-          )}
-        </div>
-      </div>
-      <div className="container footer-bottom"><p>© {new Date().getFullYear()} {siteName}</p></div>
-    </footer>
-  );
+  const layout = String(((site.settings.footer ?? {}) as Json).layoutName ?? '');
+  const Design = BY_FOOTER_LAYOUT[layout] ?? BY_FOOTER_VARIANT[VARIANTS[layout.toLowerCase()]] ?? FooterColumns;
+  return <Design footer={footerData(site)} />;
 }

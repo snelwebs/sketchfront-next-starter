@@ -104,8 +104,8 @@ export const BY_LAYOUT = { FeaturesStyle20: MyFeatures };   // one design of the
 
 Every type but tabs has **design variants** (call to action: card, split; about: story; team: cards; steps: timeline,
 split; features: rows, icons; testimonials: featured, list; header: split, centred, cards; FAQ: columns, split; logos &
-stats: band; projects: rows; content: aside, note; form: centred, photo) in `components/sections/variants/`, and 149 of
-Sketchfront's designs are mapped to their closest variant in `components/sections/variants.json` (`BY_VARIANT`; the
+stats: band; projects: rows; content: aside, note; form: centred, photo) in `components/sections/variants/`, three footer designs
+(centred, bar, contact) in `components/footers/`, and all 156 of Sketchfront's designs are mapped to their closest variant in `components/sections/variants.json` (`BY_VARIANT`; the
 same map as the Hugo starter). A component in `BY_LAYOUT` wins over the map.
 
 …and its contract in `components/sections/contracts.json` (what it shows; the build stops without one):
@@ -197,7 +197,7 @@ to Pages", framework preset None, and set `SITE_URL` there).
 
 ## Limits
 
-- A few designs per section type (21 variants, every Sketchfront design mapped to one) and one per collection family;
+- A few designs per section type (24 variants, footers included, every Sketchfront design mapped to one) and one per collection family;
   the Sketchfront-hosted website has 156.
 - Icons named in the content (e.g. `calendar-check`) are not drawn.
 - Photos stay at their addresses (the website's CDN, Pexels, Unsplash): `images.unoptimized` is on.
