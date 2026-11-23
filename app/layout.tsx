@@ -11,7 +11,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <Theme settings={site.settings} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* The owner is on the free trial: "Built with Sketchfront" (settings.showBadge; goes at the next build after they choose a plan). */}
+        {site.settings.showBadge && <a className="sf-badge" href="https://sketchfront.io/?ref=badge" rel="noopener">Built with Sketchfront</a>}
+      </body>
     </html>
   );
 }
