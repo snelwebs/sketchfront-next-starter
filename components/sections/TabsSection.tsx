@@ -13,6 +13,7 @@ export default function TabsSection({ section }: SectionProps) {
         titles={items.map((item) => text(item.title))}
         panels={items.map((item, i) => (
           <div key={item.id ?? i}>
+            {text(item.subTitle) && <p className="eyebrow">{text(item.subTitle)}</p>}
             <Rich html={item.fullDesc || item.shortDesc} />
             <Photo item={item} className="section-image" />
           </div>
