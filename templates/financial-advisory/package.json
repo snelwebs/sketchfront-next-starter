@@ -1,0 +1,16 @@
+{
+  "name": "@sketchfront/next-financial-advisory",
+  "version": "1.0.0",
+  "type": "module",
+  "files": [
+    "template.tsx",
+    "styles.css",
+    "section-contracts.json"
+  ],
+  "sketchfront": {
+    "framework": "nextjs",
+    "templateApi": 1,
+    "businessType": "financial-advisory",
+    "label": "Financial Advisory"
+  }
+}

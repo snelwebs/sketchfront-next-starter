@@ -1,0 +1,36 @@
+{
+  "headers": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "features_or_services": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": []
+  }
+}

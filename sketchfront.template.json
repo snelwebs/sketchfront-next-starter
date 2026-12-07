@@ -1,0 +1,8 @@
+{
+  "template": "./templates/financial-advisory",
+  "theme": {
+    "primary": "#f08700",
+    "secondary": "#208056",
+    "baseBackground": "dark"
+  }
+}

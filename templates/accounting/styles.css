@@ -1,0 +1,24 @@
+[data-template="accounting"] { --radius: .35rem; }
+[data-template="accounting"] .section-headers { border-bottom: 1px solid var(--border); }
+[data-template="accounting"] .pro-hero-visual {
+  background: repeating-linear-gradient(0deg, transparent 0 29px, var(--border) 29px 30px), var(--bg);
+}
+[data-template="accounting"] .pro-hero-visual:not(.has-photo)::before {
+  inset: 13% 14% 17% 26%;
+  border: 1px solid var(--border);
+  border-left: .5rem solid var(--primary);
+  background: repeating-linear-gradient(var(--surface) 0 28px, var(--bg) 28px 56px);
+  transform: rotate(-10deg);
+  box-shadow: .9rem 1rem 0 color-mix(in srgb, var(--secondary) 42%, transparent);
+}
+[data-template="accounting"] .pro-hero-visual:not(.has-photo)::after {
+  inset: 19% 23% 22% 30%;
+  border-right: 3px solid var(--accent);
+  transform: rotate(-10deg);
+}
+[data-template="accounting"] .pro-services-items .card { border-top: 3px solid var(--primary); }
+[data-template="accounting"] .pro-entries { gap: 0; border-top: 1px solid var(--border); }
+[data-template="accounting"] .pro-entry-link { border-width: 0 0 1px; border-radius: 0; }
+@media (min-width: 58rem) {
+  [data-template="accounting"] .pro-services.has-intro-and-items { grid-template-columns: 1fr 2fr; }
+}

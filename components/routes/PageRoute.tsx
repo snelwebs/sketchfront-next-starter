@@ -5,11 +5,12 @@
  * a title banner (not the home page). docs/TEMPLATE_GUIDE.md, section 4.
  */
 import type { Json, Route, Site } from '@/lib/snapshot';
+import { template } from '@/lib/templates/active';
 import { readData } from '@/lib/snapshot';
 import { pageHref, plain, shown, text } from '@/lib/content';
-import { Banner, Photo, Rich } from '@/components/parts';
+import { Banner as DefaultBanner, Photo, Rich } from '@/components/parts';
 import Section, { chooseSection } from '@/components/sections';
-import Entries from '@/components/collections';
+import Entries, { Faq } from '@/components/collections';
 import contracts from './contracts.json';
 
 type PageContract = { entries: 'cards' | 'list'; subPages: 'cards' | 'none'; sectionNav?: 'left' | 'right' | 'chapters' };
@@ -22,14 +23,18 @@ export default function PageRoute({ route, site, address }: { route: Route; site
   const isHome = address === (site.prefix || '/');
   const entries = route.entries ? readData<Json>(route.entries, {}).results ?? [] : [];
   const contract = PAGES[layout] ?? PAGES.default;
+  // A dedicated FAQ uses its page entries as questions. An FAQ appended to another page keeps that page's entry layout.
+  const primarySection = sections.find(({ subsectionType }) => subsectionType !== 'headers' && subsectionType !== 'cta');
+  const inlineFaq = entries.length > 0 && primarySection?.subsectionType === 'faq';
   const asCards = contract.entries === 'cards';
   const subPages = contract.subPages === 'cards' ? childPages(site, address) : [];
 
+  const Banner = template.Banner ?? DefaultBanner;
   return (
     <>
-      <template data-page-contract={layout || 'default'} data-entries={contract.entries} data-sub-pages={contract.subPages} data-section-nav={contract.sectionNav ?? 'none'} />
+      <template data-page-contract={layout || 'default'} data-entries={inlineFaq ? 'inline' : contract.entries} data-sub-pages={contract.subPages} data-section-nav={contract.sectionNav ?? 'none'} />
       {!isHome && sections[0]?.subsectionType !== 'headers' && <Banner item={page} />}
-      {entries.length > 0 && !asCards && (
+      {entries.length > 0 && !inlineFaq && !asCards && (
         <section className="section entry-nav-section">
           <div className="container">
             <nav className="entry-nav" aria-label={text(page.title)}>
@@ -46,7 +51,12 @@ export default function PageRoute({ route, site, address }: { route: Route; site
         <section className="section"><div className="container narrow"><Rich html={page.fullDesc} /></div></section>
       )}
       <SectionsWithNav sections={sections} site={site} nav={contract.sectionNav} label={text(page.title) || text(site.settings.siteName)} />
-      {entries.length > 0 && asCards && (
+      {inlineFaq && (
+        <section className="section" aria-label={text(page.title) || undefined}>
+          <div className="container"><Faq entries={entries} site={site} kind="page-entry" /></div>
+        </section>
+      )}
+      {entries.length > 0 && !inlineFaq && asCards && (
         <section className="section"><div className="container"><Entries entries={entries} site={site} kind="page-entry" /></div></section>
       )}
       {subPages.length > 0 && (

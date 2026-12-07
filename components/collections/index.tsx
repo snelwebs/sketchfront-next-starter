@@ -3,8 +3,10 @@
  * the "StyleN" ("blogStyle3" → "blog"). The family's contract (components/routes/contracts.json "collections") names
  * its list design (BY_TEMPLATE). To give a family a design of your own, add it to BY_FAMILY.
  */
+import { template } from '@/lib/templates/active';
 import type { ComponentType } from 'react';
-import type { Json, Site } from '@/lib/snapshot';
+import { readData, type Json, type Site } from '@/lib/snapshot';
+import EntryContent from '@/components/routes/EntryContent';
 import { pageHref, plain, text } from '@/lib/content';
 import { Photo, Rich } from '@/components/parts';
 import contracts from '@/components/routes/contracts.json';
@@ -68,15 +70,30 @@ export function Gallery({ entries, site, kind }: EntriesProps) {
 }
 
 /** Questions that open to their answer. */
-export function Faq({ entries }: EntriesProps) {
+export function Faq({ entries, kind, site }: EntriesProps) {
   return (
-    <div className="accordion">
-      {entries.map((entry) => (
-        <details key={entry.id}>
-          <summary>{text(entry.title)}</summary>
-          <Rich html={text(entry.fullDesc) ? entry.fullDesc : entry.shortDesc} />
-        </details>
-      ))}
+    <div className="accordion faq-entries">
+      {entries.map((entry) => {
+        const address = site.byId[`${kind}-${entry.id}`];
+        const detail = readData<Json>(site.routes[address]?.file, {});
+        const answer = {
+          ...entry,
+          ...detail,
+          title: text(entry.title) || text(detail.title),
+          subTitle: text(detail.subTitle) || text(entry.subTitle),
+          fullDesc: text(detail.fullDesc) ? detail.fullDesc : entry.fullDesc,
+          shortDesc: text(detail.shortDesc) ? detail.shortDesc : entry.shortDesc,
+        };
+        return (
+          <details key={entry.id} data-faq-entry={String(entry.id)}>
+            <summary>{answer.title}</summary>
+            <div className="faq-answer">
+              {answer.subTitle && <p className="eyebrow">{answer.subTitle}</p>}
+              <EntryContent entry={answer} site={site} photoClass="faq-image" />
+            </div>
+          </details>
+        );
+      })}
     </div>
   );
 }
@@ -139,6 +156,8 @@ export function familyContract(family: string): { template: string; opens: 'page
 
 export default function Entries(props: EntriesProps & { family?: string }) {
   const family = props.family ?? '';
-  const Component = BY_FAMILY[family] ?? BY_TEMPLATE[familyContract(family).template] ?? Cards;
+  const contract = familyContract(family);
+  const design = contract.opens === 'page' ? template.collections?.[family] : undefined;
+  const Component = BY_FAMILY[family] ?? design ?? BY_TEMPLATE[contract.template] ?? Cards;
   return <Component entries={props.entries} site={props.site} kind={props.kind} />;
 }

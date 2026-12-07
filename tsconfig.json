@@ -19,6 +19,9 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
+      "@sketchfront/template": [
+        "./lib/templates/default.ts"
+      ],
       "@/*": [
         "./*"
       ]
@@ -39,6 +42,7 @@
   "exclude": [
     "node_modules",
     "snapshot",
+    ".template-previews",
     "out"
   ]
 }

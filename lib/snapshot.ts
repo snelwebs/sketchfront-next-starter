@@ -43,7 +43,9 @@ export type Site = {
 };
 
 const DIR = path.resolve(process.cwd(), process.env.SKETCHFRONT_SNAPSHOT || 'snapshot');
-const cache = new Map<string, unknown>();
+// The fetch command can replace the snapshot while Next dev is running.
+const cacheSnapshot = process.env.NODE_ENV !== 'development';
+const cache = new Map<string, Json | null>();
 
 /** A snapshot file as parsed JSON, or null when it is missing. */
 export function readFile(file: string | undefined | null): Json | null {
@@ -51,10 +53,16 @@ export function readFile(file: string | undefined | null): Json | null {
   const full = path.resolve(DIR, file);
   // Only files inside the snapshot folder.
   if (!full.startsWith(DIR + path.sep)) return null;
-  if (!cache.has(full)) {
-    cache.set(full, existsSync(full) ? JSON.parse(readFileSync(full, 'utf8')) : null);
+  if (cacheSnapshot && cache.has(full)) return cache.get(full) ?? null;
+  let data: Json | null;
+  try {
+    data = JSON.parse(readFileSync(full, 'utf8'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    data = null;
   }
-  return cache.get(full) as Json | null;
+  if (cacheSnapshot) cache.set(full, data);
+  return data;
 }
 
 /** The content of a snapshot file (its answer's data), or the fallback. */
@@ -84,7 +92,7 @@ const sites = new Map<string, Site>();
 export function getSite(language?: string): Site {
   const defaultLang = defaultLanguage();
   const lang = language || defaultLang;
-  const cached = sites.get(lang);
+  const cached = cacheSnapshot ? sites.get(lang) : undefined;
   if (cached) return cached;
   const routes = allRoutes();
   const mine = routes[lang] ?? {};
@@ -103,7 +111,7 @@ export function getSite(language?: string): Site {
     allRoutes: routes,
     byId,
   };
-  sites.set(lang, site);
+  if (cacheSnapshot) sites.set(lang, site);
   return site;
 }
 

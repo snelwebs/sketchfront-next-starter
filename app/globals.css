@@ -154,6 +154,10 @@ p { margin: 0 0 1em; }
 .accordion summary::after { content: "+"; color: var(--primary); font-size: 1.4rem; line-height: 1; }
 .accordion details[open] summary::after { content: "–"; }
 .accordion .prose { margin-top: 0.75rem; color: var(--muted); }
+.accordion summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.faq-entries { max-width: 52rem; margin-inline: auto; overflow-wrap: anywhere; }
+.faq-answer { margin-top: 1rem; }
+.faq-image { width: min(100%, 36rem); border-radius: var(--radius); }
 
 .tab-list { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2rem; }
 .tab-list button { font: inherit; padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
@@ -307,9 +311,8 @@ p { margin: 0 0 1em; }
 .v-hero-cards { margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
 
 /* faq/columns and split */
-.v-faq-grid { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
-.v-faq-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
-.v-faq-card h3 { font-size: 1.05rem; }
+.v-faq-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+.accordion .v-faq-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
 .v-faq-card .prose { color: var(--muted); }
 
 /* logo_clouds_stats/band */

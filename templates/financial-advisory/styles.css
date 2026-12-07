@@ -1,0 +1,35 @@
+[data-template="financial-advisory"] { --radius: 1.5rem; }
+[data-template="financial-advisory"] .section-headers {
+  --pro-hero-background: radial-gradient(ellipse at 45% 35%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%), var(--pro-hero-gradient);
+  border-bottom: 1px solid var(--border);
+}
+[data-template="financial-advisory"] .pro-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+[data-template="financial-advisory"] .pro-hero-copy { max-width: 52rem; }
+[data-template="financial-advisory"] .pro-hero :is(.section-head, .facts) { max-width: none; }
+[data-template="financial-advisory"] .pro-hero .buttons { justify-content: center; }
+[data-template="financial-advisory"] .pro-hero-visual {
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--surface), color-mix(in srgb, var(--accent) 24%, var(--bg)));
+}
+[data-template="financial-advisory"] .pro-hero-visual:not(.has-photo)::before {
+  inset: 18% 0 -125%;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, var(--text));
+  border-radius: 50%;
+  box-shadow: 0 -1.25rem 0 color-mix(in srgb, var(--accent) 18%, transparent),
+    0 -2.5rem 0 color-mix(in srgb, var(--accent) 11%, transparent);
+}
+[data-template="financial-advisory"] .pro-services-items { grid-template-columns: minmax(0, 1fr); }
+[data-template="financial-advisory"] .pro-services-items .card { border-width: 0 0 1px; border-radius: 0; background: transparent; }
+[data-template="financial-advisory"] .pro-services-items .card-body { padding-inline: 0; }
+[data-template="financial-advisory"] .pro-entry-link { background: var(--pro-wash); }
+@media (min-width: 49rem) {
+  [data-template="financial-advisory"] .pro-services.has-intro-and-items { grid-template-columns: 1fr 1.3fr; }
+  [data-template="financial-advisory"] .pro-services-items .card:has(img) {
+    display: grid;
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+}

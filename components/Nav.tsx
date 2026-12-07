@@ -3,6 +3,9 @@
  * language links (to the same page in each language). On phones it opens with a button (a checkbox: no JavaScript).
  */
 import type { Json, Site } from '@/lib/snapshot';
+import AppearanceSelect from './AppearanceSelect';
+import AdaptiveHeader from './AdaptiveHeader';
+import { template } from '@/lib/templates/active';
 import { addressIn } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
 
@@ -25,44 +28,46 @@ export default function Nav({ site, current }: { site: Site; current: string }) 
         .map((child: Json) => ({ title: text(child.title), address: addressOf(child) })),
     }));
 
-  return (
-    <header className="site-header">
-      <div className="container nav-bar">
-        <a className="brand" href={pageHref(home)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {s.siteLogo ? <img src={s.siteLogo} alt={siteName} height={40} /> : siteName}
-        </a>
-        <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-label="Menu" />
-        <label htmlFor="nav-toggle" className="nav-burger" aria-hidden="true"><span /><span /><span /></label>
-        <nav className="nav" aria-label="Main">
-          <ul>
-            {items.map((item) => (
-              <li key={item.address} className={item.children.length ? 'has-children' : undefined}>
-                <a href={pageHref(item.address)} aria-current={item.address === current ? 'page' : undefined}>{item.title}</a>
-                {item.children.length > 0 && (
-                  <ul>
-                    {item.children.map((child: { title: string; address: string }) => (
-                      <li key={child.address}><a href={pageHref(child.address)} aria-current={child.address === current ? 'page' : undefined}>{child.title}</a></li>
-                    ))}
-                  </ul>
-                )}
+  const bar = (
+    <div className="container nav-bar">
+      <a className="brand" href={pageHref(home)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {s.siteLogo ? <img src={s.siteLogo} alt={siteName} height={40} /> : siteName}
+      </a>
+      <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-label="Menu" aria-controls="site-nav" />
+      <label htmlFor="nav-toggle" className="nav-burger" aria-hidden="true"><span /><span /><span /></label>
+      <nav id="site-nav" className="nav" aria-label="Main">
+        <ul>
+          {items.map((item) => (
+            <li key={item.address} className={item.children.length ? 'has-children' : undefined}>
+              <a href={pageHref(item.address)} aria-current={item.address === current ? 'page' : undefined}>{item.title}</a>
+              {item.children.length > 0 && (
+                <ul>
+                  {item.children.map((child: { title: string; address: string }) => (
+                    <li key={child.address}><a href={pageHref(child.address)} aria-current={child.address === current ? 'page' : undefined}>{child.title}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        {site.languages.length > 1 && (
+          <ul className="languages" aria-label="Language">
+            {site.languages.map((language) => (
+              <li key={language.code}>
+                <a href={pageHref(addressIn(site, current, language.code))} hrefLang={language.code} lang={language.code}
+                  aria-current={language.code === site.lang ? 'true' : undefined} title={language.nativeName ?? language.name ?? undefined}>
+                  {language.code.toUpperCase()}
+                </a>
               </li>
             ))}
           </ul>
-          {site.languages.length > 1 && (
-            <ul className="languages" aria-label="Language">
-              {site.languages.map((language) => (
-                <li key={language.code}>
-                  <a href={pageHref(addressIn(site, current, language.code))} hrefLang={language.code} lang={language.code}
-                    aria-current={language.code === site.lang ? 'true' : undefined} title={language.nativeName ?? language.name ?? undefined}>
-                    {language.code.toUpperCase()}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </nav>
-      </div>
-    </header>
+        )}
+        {template.appearanceControl && <AppearanceSelect />}
+      </nav>
+    </div>
   );
+
+  if (template.professionalStyles) return <AdaptiveHeader>{bar}</AdaptiveHeader>;
+  return template.adaptiveNav ? <AdaptiveHeader className="site-header">{bar}</AdaptiveHeader> : <header className="site-header">{bar}</header>;
 }

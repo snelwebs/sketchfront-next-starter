@@ -95,8 +95,8 @@ export function TeamsCards({ section, site }: SectionProps) {
   );
 }
 
-/** The steps one per row (timeline and split): number, eyebrow, title, text, photo, buttons. */
-function Steps({ section, site }: SectionProps) {
+/** The steps one per row (timeline and split; template packages): number, eyebrow, title, text, photo, buttons. */
+export function Steps({ section, site }: SectionProps) {
   return (
     <ol className="v-steps">
       {shown(section.subMenu).map((item, i) => (
