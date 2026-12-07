@@ -15,6 +15,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectedTemplate } from './template-selection.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -67,12 +68,14 @@ const filled = (o) => ['title', 'subTitle', 'shortDesc', 'fullDesc', 'featureIma
 const routes = (await read(path.join(snapshot, 'routes.json'))) ?? {};
 console.log('\nIn this snapshot:');
 let uses = 0;
+const sectionTypes = new Set(type ? [type] : []);
 for (const [lang, list] of Object.entries(routes)) {
   for (const [address, route] of Object.entries(list)) {
     if (route.kind === 'page' && route.sections) {
       for (const s of (await read(path.join(snapshot, route.sections)))?.data ?? []) {
         if (s.layoutName !== name && s.subsectionType !== type) continue;
         uses++;
+        sectionTypes.add(s.subsectionType);
         const items = (s.subMenu ?? []).filter((i) => !i.status || i.status === 'active');
         console.log(`  ${lang} ${address} section ${s.id} (${s.subsectionType}/${s.layoutName}): ${filled(s).join(', ') || 'no content'}; ${items.length} items${items[0] ? ` (first: ${filled(items[0]).join(', ')})` : ''}`);
       }
@@ -113,4 +116,20 @@ for (const [key, c] of mine) console.log(`  ${key}: shows ${words(c.section)}; i
 if (!mine.length) {
   console.log(`  no template for ${name ?? type} of its own: the section type's template renders it (and the extras show what it leaves out).`);
   console.log('  To add one: docs/TEMPLATE_GUIDE.md, section 3.');
+}
+
+const selected = selectedTemplate();
+if (selected) {
+  const packageContracts = await read(path.join(selected.folder, 'section-contracts.json'));
+  console.log(`\nSelected package: ${selected.manifest.name}@${selected.manifest.version}`);
+  const keys = new Set([name, variant, ...sectionTypes].filter(Boolean));
+  if (type) {
+    for (const key of Object.keys(packageContracts ?? {})) {
+      if (key.startsWith(`${type}/`)) keys.add(key);
+    }
+  }
+  for (const key of keys) {
+    const contract = packageContracts?.[key];
+    if (contract) console.log(`  ${key}: shows ${words(contract.section)}; items ${words(contract.items)}; left out without ${words(contract.requiresAny)}`);
+  }
 }

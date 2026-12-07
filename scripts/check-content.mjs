@@ -86,6 +86,28 @@ for (const [lang, list] of Object.entries(routes)) {
       if (t && !haystack.includes(probe(t))) problems.push(`${address} ${where}: ${label} missing ("${t.slice(0, 60)}")`);
     };
 
+    const answers = new Map([...main.matchAll(/<details\b[^>]*data-faq-entry="([^"]*)"[^>]*>([\s\S]*?)<\/details>/g)]
+      .map(([, id, body]) => [id, norm(body)]));
+    const expectAnswer = async (entry, kind) => {
+      const where = `FAQ entry ${entry.id}`;
+      const body = answers.get(String(entry.id));
+      if (!body) {
+        problems.push(`${address} ${where}: no inline answer`);
+        return;
+      }
+      const detail = await dataOf(list[byId[`${kind}-${entry.id}`]]?.file, {});
+      expect(where, 'question', textOf(entry.title) ? entry.title : detail.title, body);
+      expect(where, 'subtitle', textOf(detail.subTitle) ? detail.subTitle : entry.subTitle, body);
+      expect(where, 'answer', [detail.fullDesc, entry.fullDesc, detail.shortDesc, entry.shortDesc].find(textOf), body);
+      const fields = detail.customFields ?? entry.customFields;
+      for (const field of Array.isArray(fields) ? fields : []) {
+        const value = Array.isArray(field?.value) ? field.value.join(', ') : field?.value;
+        expect(where, `field "${field?.label ?? field?.name}"`, value, body);
+      }
+      for (const fact of rows(detail.textGroups ?? entry.textGroups)) expect(where, 'fact', fact.value, body);
+      for (const link of rows(detail.linkGroups ?? entry.linkGroups)) if (link.linkUrl) expect(where, 'button', link.linkTitle, body);
+    };
+
     if (route.kind === 'page') {
       const page = await dataOf(route.file, {});
       expect('page', 'text (fullDesc)', page.fullDesc);
@@ -131,7 +153,8 @@ for (const [lang, list] of Object.entries(routes)) {
       if (route.entries) {
         for (const entry of (await dataOf(route.entries, {})).results ?? []) {
           expect('page entries', 'entry title', entry.title);
-          expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
+          if (main.includes('data-entries="inline"')) await expectAnswer(entry, 'page-entry');
+          else expectLink('page entries', 'entry', byId[`page-entry-${entry.id}`], entry.title);
         }
       }
       // The page layout's section navigation (data-section-nav): every shown section with a title, linked.
@@ -159,9 +182,11 @@ for (const [lang, list] of Object.entries(routes)) {
       expect(route.kind, 'title', collection.title);
       // Families that show each entry whole in place (FAQ, testimonials) need no links (data-opens="inline").
       const inline = /data-opens="inline"/.test(main);
+      const faq = inline && /class="[^"]*\bcollection-faq\b/.test(main);
       for (const entry of (await dataOf(route.entries, {})).results ?? []) {
         expect(route.kind, 'entry title', entry.title);
-        if (!inline) expectLink(route.kind, 'entry', byId[`entry-${entry.id}`], entry.title);
+        if (faq) await expectAnswer(entry, 'entry');
+        else if (!inline) expectLink(route.kind, 'entry', byId[`entry-${entry.id}`], entry.title);
       }
     } else if (route.kind === 'entry' || route.kind === 'page-entry') {
       const entry = await dataOf(route.file, {});

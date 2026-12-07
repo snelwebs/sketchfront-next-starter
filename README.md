@@ -204,3 +204,7 @@ to Pages", framework preset None, and set `SITE_URL` there).
 - Google Fonts load from Google: self-host them if your privacy policy requires it.
 - Forms post to the Sketchfront website: messages arrive in its admin panel.
 - The site is as fresh as its last build.
+
+## Template packages
+
+Preview Accounting, Consulting, Financial Advisory and Yoga Studio on shared sample content, or select a package for an existing website. See [the package guide](docs/TEMPLATE_PACKAGES.md) for preview URLs, selection, palette overrides and installation.

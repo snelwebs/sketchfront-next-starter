@@ -3,9 +3,10 @@
  * family (components/collections).
  */
 import type { Json, Route, Site } from '@/lib/snapshot';
+import { template } from '@/lib/templates/active';
 import { readData } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
-import { Banner, Rich } from '@/components/parts';
+import { Banner as DefaultBanner, Rich } from '@/components/parts';
 import Entries, { familyContract, familyOf } from '@/components/collections';
 
 export default function CollectionRoute({ route, site, address }: { route: Route; site: Site; address: string }) {
@@ -19,6 +20,7 @@ export default function CollectionRoute({ route, site, address }: { route: Route
   const rootAddress = site.byId[`collection-${root.id}`];
   const categories: Json[] = Array.isArray(root.subCategories) ? root.subCategories : [];
 
+  const Banner = template.Banner ?? DefaultBanner;
   return (
     <>
       <Banner item={data} />

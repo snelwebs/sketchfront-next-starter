@@ -11,8 +11,8 @@ import CmsForm from '@/components/CmsForm';
 import type { SectionProps } from '../types';
 import { PhotoFrame } from './shared';
 
-/** One testimonial: the quote, the person's photo, name and role. */
-function Quote({ item, big = false }: { item: Json; big?: boolean }) {
+/** One testimonial (also used by template packages): the quote, the person's photo, name and role. */
+export function Quote({ item, big = false }: { item: Json; big?: boolean }) {
   return (
     <figure className={`quote${big ? ' v-quote-big' : ''}`}>
       <blockquote>{plain(item.shortDesc || item.fullDesc)}</blockquote>
@@ -108,18 +108,18 @@ export function HeaderCards({ section, site }: SectionProps) {
   );
 }
 
-/** faq/columns: questions with their answers in a grid. */
+/** faq/columns: expandable questions in a grid. */
 export function FaqColumns({ section, site }: SectionProps) {
   return (
     <div className="container">
       <Heading item={section} center />
-      <div className="grid v-faq-grid">
+      <div className="accordion grid v-faq-grid">
         {shown(section.subMenu).map((item, i) => (
-          <div key={item.id ?? i} className="v-faq-card">
+          <details key={item.id ?? i} className="v-faq-card">
+            <summary>{text(item.title)}</summary>
             {text(item.subTitle) && <p className="eyebrow">{text(item.subTitle)}</p>}
-            <h3>{text(item.title)}</h3>
             <Rich html={item.fullDesc || item.shortDesc} />
-          </div>
+          </details>
         ))}
       </div>
       <Buttons groups={section.linkGroups} site={site} className="center" />

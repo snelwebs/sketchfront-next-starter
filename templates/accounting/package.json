@@ -1,0 +1,16 @@
+{
+  "name": "@sketchfront/next-accounting",
+  "version": "1.0.0",
+  "type": "module",
+  "files": [
+    "template.tsx",
+    "styles.css",
+    "section-contracts.json"
+  ],
+  "sketchfront": {
+    "framework": "nextjs",
+    "templateApi": 1,
+    "businessType": "accounting",
+    "label": "Accounting"
+  }
+}

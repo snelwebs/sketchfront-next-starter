@@ -1,0 +1,35 @@
+[data-template="consulting"] { --radius: .9rem; }
+[data-template="consulting"] .pro-hero-visual {
+  border-radius: 48% 48% var(--radius) var(--radius) / 55% 55% var(--radius) var(--radius);
+  background: linear-gradient(140deg, var(--pro-wash), color-mix(in srgb, var(--secondary) 26%, var(--bg)));
+}
+[data-template="consulting"] .pro-hero-visual:not(.has-photo)::before {
+  inset: 12% 18%;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1.25rem color-mix(in srgb, var(--secondary) 22%, transparent),
+    0 0 0 2.5rem color-mix(in srgb, var(--secondary) 12%, transparent);
+  transform: rotate(-35deg) scaleX(.68);
+}
+[data-template="consulting"] .pro-hero-visual:not(.has-photo)::after {
+  width: 27%;
+  aspect-ratio: 1;
+  top: 38%;
+  left: 37%;
+  border-radius: 50%;
+  background: var(--primary);
+}
+[data-template="consulting"] .section-features_or_services { background: var(--pro-wash); }
+[data-template="consulting"] .pro-services-items .card { background: var(--bg); }
+[data-template="consulting"] .pro-banner-inner:not(.has-photo) { text-align: center; justify-items: center; }
+@media (min-width: 49rem) {
+  [data-template="consulting"] .pro-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-template="consulting"] .pro-entry-link:has(img) { grid-template-columns: minmax(0, 1fr) auto; }
+  [data-template="consulting"] .pro-entry-link img { grid-column: 1 / -1; }
+}
+@media (min-width: 49rem) {
+  [data-template="consulting"] .pro-hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  [data-template="consulting"] .pro-hero-copy { grid-area: 1 / 2; }
+  [data-template="consulting"] .pro-hero-visual { grid-area: 1 / 1; }
+  [data-template="consulting"] .pro-hero h1 { font-size: clamp(2.55rem, 1.7rem + 3.8vw, 5.25rem); }
+}

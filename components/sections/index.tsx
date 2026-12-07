@@ -8,6 +8,8 @@
  * records why (for npm run check:content). Otherwise the component is followed by Extras: the content it does not
  * show. Wrapped in <section class="section section-<type> layout-<LayoutName>">. docs/TEMPLATE_GUIDE.md.
  */
+import { template } from '@/lib/templates/active';
+import type { SectionContract } from '@/lib/templates/types';
 import type { ComponentType } from 'react';
 import AboutOrContacts from './AboutOrContacts';
 import Content from './Content';
@@ -34,7 +36,7 @@ import contracts from './contracts.json';
 import { has } from '@/lib/content';
 import type { SectionProps } from './types';
 
-export type Contract = { section: string[]; items: string[]; requiresAny: string[] };
+export type Contract = SectionContract;
 const CONTRACTS = contracts as unknown as Record<string, Contract>;
 
 export const BY_TYPE: Record<string, ComponentType<SectionProps>> = {
@@ -91,10 +93,13 @@ export function chooseSection(section: SectionProps['section']) {
   const type = String(section.subsectionType || 'generic');
   const layout = String(section.layoutName || 'default');
   const variant = VARIANTS[layout.toLowerCase()];
-  const key = BY_LAYOUT[layout] ? layout : variant && BY_VARIANT[variant] ? variant : BY_TYPE[type] ? type : 'generic';
-  const Component = BY_LAYOUT[layout] ?? BY_VARIANT[key] ?? BY_TYPE[type] ?? Generic;
-  const contract = CONTRACTS[key];
-  if (!contract) throw new Error(`No contract for the section component "${key}": add it to components/sections/contracts.json (docs/TEMPLATE_GUIDE.md).`);
+  const packageSections = template.sections ?? {};
+  const packageKey = [layout, variant, type].find((key) => key && Object.hasOwn(packageSections, key));
+  const usePackage = !BY_LAYOUT[layout] && packageKey !== undefined;
+  const key = usePackage ? packageKey : BY_LAYOUT[layout] ? layout : variant && BY_VARIANT[variant] ? variant : BY_TYPE[type] ? type : 'generic';
+  const Component = usePackage ? packageSections[key] : BY_LAYOUT[layout] ?? BY_VARIANT[key] ?? BY_TYPE[type] ?? Generic;
+  const contract = usePackage ? template.sectionContracts?.[key] : CONTRACTS[key];
+  if (!contract) throw new Error(`No contract for section "${key}" in ${usePackage ? template.id : 'the starter'} (docs/TEMPLATE_GUIDE.md).`);
   const show = !contract.requiresAny.length || contract.requiresAny.some((field) => has(section, field));
   return { type, layout, key, Component, contract, show };
 }

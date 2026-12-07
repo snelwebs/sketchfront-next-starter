@@ -4,12 +4,14 @@
   "type": "module",
   "scripts": {
     "fetch": "node scripts/fetch-snapshot.mjs",
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
     "check": "node scripts/check-site.mjs",
     "check:content": "node scripts/check-content.mjs",
     "contract": "node scripts/layout-contract.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "template:preview": "node scripts/template-preview.mjs",
+    "template:copy": "node scripts/copy-template.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
