@@ -1,6 +1,7 @@
 {
   "name": "@sketchfront/next-consulting",
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "files": [
     "template.tsx",
