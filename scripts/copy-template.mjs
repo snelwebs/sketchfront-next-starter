@@ -16,7 +16,10 @@ if (existsSync(target)) throw new Error(`Destination already exists: ${target}`)
 // Use npm's package file list so the copied template matches what a package consumer gets.
 const npm = process.env.npm_execpath;
 const args = ['pack', '--dry-run', '--json', '--ignore-scripts', folder];
-const [packed] = JSON.parse(execFileSync(npm ? process.execPath : 'npm', npm ? [npm, ...args] : args, { encoding: 'utf8' }));
+const report = JSON.parse(execFileSync(npm ? process.execPath : 'npm', npm ? [npm, ...args] : args, { encoding: 'utf8' }));
+// npm 12 keys the report by package name. Earlier versions return an array.
+const packed = Array.isArray(report) ? report[0] : report[manifest.name];
+if (!Array.isArray(packed?.files)) throw new Error(`No package file list for ${manifest.name}`);
 
 const parent = path.dirname(target);
 mkdirSync(parent, { recursive: true });

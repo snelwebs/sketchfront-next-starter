@@ -1,0 +1,18 @@
+{
+  "name": "@sketchfront/next-training-education",
+  "version": "1.2.0",
+  "type": "module",
+  "files": [
+    "template.tsx",
+    "styles.css",
+    "section-contracts.json",
+    "layouts.json",
+    "Sections.tsx"
+  ],
+  "sketchfront": {
+    "framework": "nextjs",
+    "templateApi": 1,
+    "businessType": "training-education",
+    "label": "Training and Education"
+  }
+}

@@ -1,50 +1,49 @@
-'use client';
-
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { appearanceKey } from '@/lib/appearance';
 
 /**
- * Switch to the menu control when the site's links and controls exceed the available width. The professional packages
- * use its own styles (adaptive-header); a package with adaptiveNav styles data-nav-layout itself.
+ * The exported pages use ordinary links. Run directly after the menu markup so the
+ * first paint already has the right layout, even before React starts.
  */
+const headerScript = `(() => {
+  const header = document.currentScript.parentElement;
+  const bar = header.querySelector('.nav-bar');
+  const brand = bar.querySelector('.brand');
+  const nav = bar.querySelector('.nav');
+  const appearance = nav.querySelector('.appearance-select');
+  if (appearance) {
+    try {
+      const saved = localStorage.getItem(${JSON.stringify(appearanceKey)});
+      if (saved === 'light' || saved === 'dark') appearance.value = saved;
+    } catch {}
+  }
+
+  function update() {
+    if (bar.clientWidth < 861) {
+      header.dataset.navLayout = 'compact';
+      return;
+    }
+    header.dataset.navLayout = 'wide';
+    const style = getComputedStyle(bar);
+    const available = bar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const gap = parseFloat(getComputedStyle(nav).columnGap);
+    let needed = brand.getBoundingClientRect().width + parseFloat(style.columnGap) + gap * (nav.childElementCount - 1);
+    for (const control of nav.children) needed += control.getBoundingClientRect().width;
+    if (needed > available) header.dataset.navLayout = 'compact';
+  }
+
+  update();
+  const observer = new ResizeObserver(update);
+  observer.observe(bar);
+  brand.querySelectorAll('img').forEach(image => observer.observe(image));
+  document.fonts.ready.then(update);
+})();`;
+
 export default function AdaptiveHeader({ children, className = 'site-header adaptive-header' }: { children: ReactNode; className?: string }) {
-  const header = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const element = header.current;
-    const bar = element?.querySelector<HTMLElement>('.nav-bar');
-    const brand = bar?.querySelector<HTMLElement>('.brand');
-    const nav = bar?.querySelector<HTMLElement>('.nav');
-    if (!element || !bar || !brand || !nav) return;
-
-    const update = () => {
-      if (bar.clientWidth < 861) {
-        element.dataset.navLayout = 'compact';
-        return;
-      }
-      // Measure the real links with the single-row styles, including translated labels and controls.
-      element.dataset.navLayout = 'wide';
-      const barStyle = getComputedStyle(bar);
-      const available = bar.clientWidth - parseFloat(barStyle.paddingLeft) - parseFloat(barStyle.paddingRight);
-      const controls = Array.from(nav.children, (control) => control.getBoundingClientRect().width);
-      const navGap = parseFloat(getComputedStyle(nav).columnGap);
-      const navWidth = controls.reduce((width, control) => width + control, 0) + navGap * (controls.length - 1);
-      const needed = brand.getBoundingClientRect().width + parseFloat(barStyle.columnGap) + navWidth;
-      if (needed > available) element.dataset.navLayout = 'compact';
-    };
-
-    const observer = new ResizeObserver(update);
-    observer.observe(bar);
-    const logo = brand.querySelector('img');
-    if (logo) observer.observe(logo);
-    let mounted = true;
-    document.fonts.ready.then(() => { if (mounted) update(); });
-    update();
-
-    return () => {
-      mounted = false;
-      observer.disconnect();
-    };
-  }, []);
-
-  return <header ref={header} className={className}>{children}</header>;
+  return (
+    <header className={className} suppressHydrationWarning>
+      {children}
+      <script dangerouslySetInnerHTML={{ __html: headerScript }} />
+    </header>
+  );
 }

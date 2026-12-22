@@ -66,6 +66,13 @@ export function isExternal(url: string): boolean {
   return /^https?:\/\//i.test(url);
 }
 
+/** Only turn URL fields containing a site path or a web address into links. */
+export function fieldHref(field: Json, prefix: string): string {
+  if (field.role !== 'url' || typeof field.value !== 'string') return '';
+  const url = text(field.value);
+  return /^\/(?![\/\\])/.test(url) || isExternal(url) ? href(url, prefix) : '';
+}
+
 /**
  * The owner's HTML (descriptions) made safe to show: no scripts, frames, forms or styles, no event attributes, no
  * javascript: links. The CMS already cleans what owners save; this is a second line, since the starter may show

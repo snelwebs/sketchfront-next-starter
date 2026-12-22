@@ -1,0 +1,32 @@
+{
+  "headers": {
+    "section": ["title", "subtitle", "description", "details", "image", "links", "facts"],
+    "items": [],
+    "requiresAny": []
+  },
+  "FormStyle5": {
+    "section": ["title", "subtitle", "description", "details", "image", "form", "facts"],
+    "items": [],
+    "requiresAny": []
+  },
+  "features_or_services": {
+    "section": ["title", "subtitle", "description", "details", "image", "facts", "links", "items"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": []
+  },
+  "how_does_works": {
+    "section": ["title", "subtitle", "description", "details", "image", "facts", "links", "items"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": ["items"]
+  },
+  "logo_clouds_stats": {
+    "section": ["title", "subtitle", "description", "details", "image", "facts", "links", "items"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": ["facts", "items"]
+  },
+  "cta": {
+    "section": ["title", "subtitle", "description", "details", "image", "links"],
+    "items": [],
+    "requiresAny": []
+  }
+}
