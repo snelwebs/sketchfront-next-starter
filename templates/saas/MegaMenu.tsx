@@ -64,8 +64,8 @@ function SubLinks({ items, current }: Pick<MenuProps, 'items' | 'current'>) {
   if (!items.length) return null;
   return (
     <ul className="mega-sub">
-      {items.map(item => (
-        <li key={item.address}>
+      {items.map((item, i) => (
+        <li key={i}>
           <a {...link(item, current)}>{item.title}</a>
           <SubLinks items={item.children} current={current} />
         </li>
@@ -77,7 +77,7 @@ function SubLinks({ items, current }: Pick<MenuProps, 'items' | 'current'>) {
 export default function MegaMenu({ items, current, site }: MenuProps) {
   return (
     <MenuList>
-      {items.map(item => {
+      {items.map((item, i) => {
         const route = site.routes[item.address];
         const data = readData<Json>(route.file, {});
         const layout = String(data.templateLayoutName || '').toLowerCase();
@@ -86,13 +86,13 @@ export default function MegaMenu({ items, current, site }: MenuProps) {
         const links = categories.length ? categories
           : item.children.length ? item.children.map(child => category(child, site))
           : preview ? highlights(item, site) : [];
-        if (!links.length) return <li key={item.address}><a {...link(item, current)}>{item.title}</a></li>;
+        if (!links.length) return <li key={i}><a {...link(item, current)}>{item.title}</a></li>;
 
         const summary = plain(data.shortDesc);
         const intro = summary && summary.length <= 120 ? summary : plain(data.subTitle, 120) || describe(data);
         const active = item.address === current || current.startsWith(item.address + '/');
         return (
-          <li key={item.address}>
+          <li key={i}>
             <details name="main-menu">
               <summary className={active ? 'is-current' : undefined}>{item.title}</summary>
               <div className="mega-panel">
@@ -103,7 +103,7 @@ export default function MegaMenu({ items, current, site }: MenuProps) {
                 </a>
                 <ul className="mega-grid">
                   {links.map((child, index) => (
-                    <li key={child.address}>
+                    <li key={index}>
                       <a className="mega-link" {...link(child, current)}>
                         <span className="mega-icon">
                           <Icon name={child.icon.replace(/^lucide/i, '') || fallbackIcons[index % fallbackIcons.length]} />
