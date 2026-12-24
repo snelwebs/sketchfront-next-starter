@@ -208,3 +208,7 @@ to Pages", framework preset None, and set `SITE_URL` there).
 ## Template packages
 
 Preview Accounting, Consulting, Financial Advisory and Yoga Studio on shared sample content, or select a package for an existing website. See [the package guide](docs/TEMPLATE_PACKAGES.md) for preview URLs, selection, palette overrides and installation.
+
+## Licence
+
+MIT: you may use, change and share your copy, also for client websites. See [LICENSE](LICENSE).

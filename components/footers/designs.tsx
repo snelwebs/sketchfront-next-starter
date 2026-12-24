@@ -7,10 +7,10 @@ import type { FooterData, Link } from './data';
 export type FooterProps = { footer: FooterData };
 
 const Links = ({ links, className }: { links: Link[]; className?: string }) =>
-  links.length ? <ul className={className}>{links.map((link) => <li key={link.address}><a {...linkProps(link.address)}>{link.title}</a></li>)}</ul> : null;
+  links.length ? <ul className={className}>{links.map((link, i) => <li key={i}><a {...linkProps(link.address)}>{link.title}</a></li>)}</ul> : null;
 
 const Social = ({ footer, className = 'social' }: FooterProps & { className?: string }) =>
-  footer.social.length ? <ul className={className}>{footer.social.map((s) => <li key={s.url}><a {...linkProps(s.url)}>{s.name}</a></li>)}</ul> : null;
+  footer.social.length ? <ul className={className}>{footer.social.map((s, i) => <li key={i}><a {...linkProps(s.url)}>{s.name}</a></li>)}</ul> : null;
 
 const Brand = ({ footer, height }: FooterProps & { height: number }) => (
   <a className="brand" href={footer.home}>

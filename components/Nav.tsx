@@ -44,13 +44,13 @@ export default function Nav({ site, current }: { site: Site; current: string }) 
       <label htmlFor="nav-toggle" className="nav-burger" aria-hidden="true"><span /><span /><span /></label>
       <nav id="site-nav" className="nav" aria-label="Main">
         {Menu ? <Menu items={items} site={site} current={current} /> : <ul>
-          {items.map((item) => (
-            <li key={item.address} className={item.children.length ? 'has-children' : undefined}>
+          {items.map((item, i) => (
+            <li key={i} className={item.children.length ? 'has-children' : undefined}>
               <a href={pageHref(item.address)} aria-current={item.address === current ? 'page' : undefined}>{item.title}</a>
               {item.children.length > 0 && (
                 <ul>
-                  {item.children.map(child => (
-                    <li key={child.address}><a href={pageHref(child.address)} aria-current={child.address === current ? 'page' : undefined}>{child.title}</a></li>
+                  {item.children.map((child, j) => (
+                    <li key={j}><a href={pageHref(child.address)} aria-current={child.address === current ? 'page' : undefined}>{child.title}</a></li>
                   ))}
                 </ul>
               )}

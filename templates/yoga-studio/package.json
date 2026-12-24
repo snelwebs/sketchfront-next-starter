@@ -1,6 +1,7 @@
 {
   "name": "@sketchfront/next-yoga-studio",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "Yoga Studio, an editorial yoga and wellness template for the Sketchfront Next.js starter.",
   "type": "module",
   "files": [
