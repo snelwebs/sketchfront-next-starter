@@ -1,0 +1,19 @@
+{
+  "name": "@sketchfront/next-consulting-spacious",
+  "version": "1.0.0",
+  "description": "Consulting Spacious, a calm editorial consulting template for the Sketchfront Next.js starter.",
+  "type": "module",
+  "files": [
+    "template.tsx",
+    "sections.tsx",
+    "styles.css",
+    "section-contracts.json",
+    "README.md"
+  ],
+  "sketchfront": {
+    "framework": "nextjs",
+    "templateApi": 1,
+    "businessType": "consulting",
+    "label": "Consulting Spacious"
+  }
+}
