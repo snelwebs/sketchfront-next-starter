@@ -123,6 +123,10 @@
       "template": "cards",
       "opens": "page"
     },
+    "directory": {
+      "template": "cards",
+      "opens": "page"
+    },
     "events": {
       "template": "list",
       "opens": "page"

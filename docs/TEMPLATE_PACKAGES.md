@@ -10,14 +10,16 @@ A template package adds styles and can supply section, banner and collection com
 | Consulting | Split hero with a left-hand arched media frame, full-width service cards, and a two-column collection index |
 | Financial Advisory | Centered hero with panoramic artwork, stacked service rows, and tinted collection links |
 | Yoga Studio | Arched-photo hero, alternating service rows, ruled practice steps, a featured quote, figures, portrait cards and an editorial collection index; the same design as the other starters' Yoga Studio ([its README](../templates/yoga-studio/README.md)) |
+| [SaaS](../templates/saas/README.md) | Illustrated product hero, feature grid, plan comparison, searchable documentation and tutorial collections |
+| Training and Education | Split introduction, training highlights, feature grid and course cards |
 
-All four packages are versioned at 1.0.0. They retain the page contract's section navigation,
+Training and Education is at 1.2.0 ([layout gallery](../templates/training-education/README.md#layout-gallery)) and SaaS is at 1.1.0. The other four packages are at 1.0.0. All retain the page contract's section navigation,
 page entries and child pages. Collection categories and inline families keep their existing behavior.
 Separately routed details use a single full-width content column and retain the category or collection back link.
 
 ## Compare the previews
 
-Run these commands in separate terminals at the starter root. Each port uses the same fictional
+Run these commands in separate terminals at the starter root. SaaS uses a fictional Relaykit developer hub. The other previews use the same fictional
 Alder & Field content. The preview has no CMS dependencies and is configured to stay out of search indexes.
 
 | Command | Preview |
@@ -27,6 +29,8 @@ Alder & Field content. The preview has no CMS dependencies and is configured to 
 | `npm run template:preview -- consulting` | [Consulting](http://127.0.0.1:3102/) |
 | `npm run template:preview -- financial-advisory` | [Financial Advisory](http://127.0.0.1:3103/) |
 | `npm run template:preview -- yoga-studio` | [Yoga Studio](http://127.0.0.1:3104/) |
+| `npm run template:preview -- saas` | [SaaS](http://127.0.0.1:3107/) |
+| `npm run template:preview -- training-education` | [Training and Education](http://127.0.0.1:3105/) |
 
 If a port is already in use, pass `--port 3311` (or any free local port) after the template name.
 
@@ -131,7 +135,10 @@ a compatible Sketchfront Next.js starter, which provides content types and reusa
   `npm run contract -- --type features_or_services` with the package selected to inspect its contract. The project’s exact layout wins first.
   The package can then match an exact layout, a mapped variant, or a section type. Unmatched
   sections go through the starter's variant, type and generic fallbacks.
-- A collection override receives entries in CMS order and preserves their localized detail links.
-  The starter keeps inline families, category navigation and the existing route contracts.
+- A `collections` override renders the entry list. A `collectionLayouts` override renders the whole
+  collection body, including category navigation and formatted text. Both keep the CMS order and
+  localized detail links. The starter handles inline families and the existing route contracts.
+- An optional `Breadcrumbs` component receives the current route, site and address on every non-home
+  route. Include the parent link in the trail because it replaces the separate back link on entries.
 - Follow the [template guide](TEMPLATE_GUIDE.md) and run the checks with the default and selected
   renderer using the same snapshot.

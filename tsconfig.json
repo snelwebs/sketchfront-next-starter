@@ -19,9 +19,6 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
-      "@sketchfront/template": [
-        "./lib/templates/default.ts"
-      ],
       "@/*": [
         "./*"
       ]

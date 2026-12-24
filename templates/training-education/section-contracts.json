@@ -1,0 +1,15 @@
+{
+  "about_or_contacts": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":[]},
+  "content": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":[]},
+  "cta": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":[]},
+  "faq": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items"]},
+  "features_or_services": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":[]},
+  "form": {"section":["title","subtitle","description","details","image","facts","links","items","form"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":[]},
+  "headers": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":[]},
+  "how_does_works": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items"]},
+  "logo_clouds_stats": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items","facts"]},
+  "portfolio_or_projects": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items"]},
+  "tabs": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items"]},
+  "teams": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items"]},
+  "testimonials_or_reviews": {"section":["title","subtitle","description","details","image","facts","links","items"],"items":["title","subtitle","description","details","image","facts","links"],"requiresAny":["items"]}
+}

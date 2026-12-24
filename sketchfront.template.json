@@ -1,8 +1,13 @@
 {
-  "template": "./templates/financial-advisory",
+  "template": "./templates/saas",
   "theme": {
-    "primary": "#f08700",
-    "secondary": "#208056",
+    "primary": "#9381FF",
+    "secondary": "#B8B8FF",
+    "accent": "#F8F7FF",
+    "neutralGray": "#A0ABC7",
+    "success": "#56D6B0",
+    "warning": "#FFB454",
+    "error": "#FF8096",
     "baseBackground": "dark"
   }
 }

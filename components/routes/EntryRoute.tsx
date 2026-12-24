@@ -2,6 +2,7 @@
 import type { Json, Route, Site } from '@/lib/snapshot';
 import { readData } from '@/lib/snapshot';
 import { pageHref, text } from '@/lib/content';
+import { template } from '@/lib/templates/active';
 import EntryContent from './EntryContent';
 
 export default function EntryRoute({ route, site }: { route: Route; site: Site }) {
@@ -15,8 +16,8 @@ export default function EntryRoute({ route, site }: { route: Route; site: Site }
   return (
     <article className="section entry">
       <div className="container narrow">
-        {back && backTitle && <p><a className="back" href={pageHref(back)}>← {backTitle}</a></p>}
-        {text(entry.subTitle) && <p className="eyebrow">{text(entry.subTitle)}</p>}
+        {!template.Breadcrumbs && back && backTitle && <p><a className="back" href={pageHref(back)}>← {backTitle}</a></p>}
+        {text(entry.subTitle) && (!back || text(entry.subTitle) !== backTitle) && <p className="eyebrow">{text(entry.subTitle)}</p>}
         <h1>{text(entry.title)}</h1>
         <EntryContent entry={entry} site={site} photoClass="entry-image" />
       </div>

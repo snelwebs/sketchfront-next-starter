@@ -1,0 +1,58 @@
+{
+  "$comment": "What each Consulting Spacious section component shows (docs/TEMPLATE_GUIDE.md, section 3), by the key in template.tsx. Whatever a component does not show is drawn below it by the starter's Extras; requiresAny leaves a list section without content out.",
+  "headers": {
+    "section": ["title", "subtitle", "description", "details", "image", "links", "facts"],
+    "items": [],
+    "requiresAny": []
+  },
+  "features_or_services": {
+    "section": ["title", "subtitle", "description", "details", "image", "items", "links", "facts"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": []
+  },
+  "cta": {
+    "section": ["title", "subtitle", "description", "details", "image", "links"],
+    "items": [],
+    "requiresAny": []
+  },
+  "about_or_contacts": {
+    "section": ["title", "subtitle", "description", "details", "facts", "image", "links", "items"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": []
+  },
+  "how_does_works": {
+    "section": ["title", "subtitle", "description", "details", "image", "links", "items"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": ["items"]
+  },
+  "testimonials_or_reviews": {
+    "section": ["title", "subtitle", "description", "image", "items"],
+    "items": ["title", "subtitle", "description|details", "image", "facts", "links"],
+    "requiresAny": ["items"]
+  },
+  "logo_clouds_stats": {
+    "section": ["title", "subtitle", "description", "facts", "image", "items", "links"],
+    "items": ["title", "subtitle", "description", "image", "facts", "links"],
+    "requiresAny": ["items", "facts"]
+  },
+  "teams": {
+    "section": ["title", "subtitle", "description", "image", "items", "links"],
+    "items": ["title", "subtitle", "description|details", "image", "facts", "links"],
+    "requiresAny": ["items"]
+  },
+  "faq": {
+    "section": ["title", "subtitle", "description", "details", "facts", "image", "links", "items"],
+    "items": ["title", "subtitle", "details|description", "facts", "links"],
+    "requiresAny": ["items"]
+  },
+  "content": {
+    "section": ["title", "subtitle", "description", "details", "image", "links", "items"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": []
+  },
+  "portfolio_or_projects": {
+    "section": ["title", "subtitle", "description", "details", "image", "items", "links"],
+    "items": ["title", "subtitle", "description", "details", "image", "facts", "links"],
+    "requiresAny": ["items"]
+  }
+}

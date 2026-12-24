@@ -13,6 +13,7 @@ import contracts from '@/components/routes/contracts.json';
 
 export type EntriesProps = {
   entries: Json[];
+  layout?: string;
   site: Site;
   /** "entry" (a collection's) or "page-entry" (a page's own): how their addresses are found. */
   kind: 'entry' | 'page-entry';
@@ -159,5 +160,5 @@ export default function Entries(props: EntriesProps & { family?: string }) {
   const contract = familyContract(family);
   const design = contract.opens === 'page' ? template.collections?.[family] : undefined;
   const Component = BY_FAMILY[family] ?? design ?? BY_TEMPLATE[contract.template] ?? Cards;
-  return <Component entries={props.entries} site={props.site} kind={props.kind} />;
+  return <Component entries={props.entries} site={props.site} kind={props.kind} layout={props.layout} />;
 }

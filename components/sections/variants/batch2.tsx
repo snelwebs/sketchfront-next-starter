@@ -256,7 +256,7 @@ export function ContentNote({ section, site }: SectionProps) {
 }
 
 /** The section's published form (formGroup), or nothing. */
-function SectionForm({ section, site }: SectionProps) {
+export function SectionForm({ section, site }: SectionProps) {
   const group = String(section.formGroup ?? '').replace(/[^A-Za-z0-9._-]+/g, '-');
   const form = group ? readData<Record<string, unknown>>(`${site.lang}/settings/form/${group}.json`, {}) : {};
   return Array.isArray((form as { fields?: unknown[] }).fields) ? <CmsForm form={form} {...formSettings(site)} /> : null;

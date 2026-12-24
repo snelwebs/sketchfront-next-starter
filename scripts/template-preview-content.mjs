@@ -1,3 +1,26 @@
+export function collection(routes, data, slug, id, title, layout, entries, categories = []) {
+  const address = `/${slug}`;
+  const root = { id, title, templateLayoutName: layout, subCategories: categories };
+  routes[address] = {
+    kind: 'collection', id,
+    file: data(`en/collections/${id}.json`, root),
+    entries: data(`en/collections/${id}-entries.json`, { results: entries }),
+  };
+  for (const { id: categoryId, slug: categorySlug, ...category } of categories) {
+    routes[`${address}/${categorySlug}`] = {
+      kind: 'category', id: categoryId,
+      file: data(`en/collections/${categoryId}.json`, { id: categoryId, ...category, rootModule: root }),
+      entries: data(`en/collections/${categoryId}-entries.json`, { results: entries.filter((entry) => entry.catId === categoryId) }),
+    };
+  }
+  for (const { slug: entrySlug, ...entry } of entries) {
+    routes[`${address}/${entrySlug}`] = {
+      kind: 'entry', id: entry.id, collection: id,
+      file: data(`en/collections/entry/${entry.id}.json`, entry),
+    };
+  }
+}
+
 /** Fictional snapshot-shaped content shared by all preview designs. */
 export function writePreviewSnapshot(write) {
   const routes = {};
@@ -39,36 +62,13 @@ export function writePreviewSnapshot(write) {
     }),
   };
 
-  function collection(slug, id, title, family, entries, categories = []) {
-    const address = `/${slug}`;
-    const root = { id, title, templateLayoutName: `${family}Style1`, subCategories: categories };
-    routes[address] = {
-      kind: 'collection', id,
-      file: data(`en/collections/${id}.json`, root),
-      entries: data(`en/collections/${id}-entries.json`, { results: entries }),
-    };
-    for (const { id: categoryId, slug: categorySlug, ...category } of categories) {
-      routes[`${address}/${categorySlug}`] = {
-        kind: 'category', id: categoryId,
-        file: data(`en/collections/${categoryId}.json`, { id: categoryId, ...category, rootModule: root }),
-        entries: data(`en/collections/${categoryId}-entries.json`, { results: entries.filter((entry) => entry.catId === categoryId) }),
-      };
-    }
-    for (const { slug: entrySlug, ...entry } of entries) {
-      routes[`${address}/${entrySlug}`] = {
-        kind: 'entry', id: entry.id, collection: id,
-        file: data(`en/collections/entry/${entry.id}.json`, entry),
-      };
-    }
-  }
-
-  collection('services', 10, 'Services', 'services', sections[1].subMenu.map((item, index) => ({
+  collection(routes, data, 'services', 10, 'Services', 'servicesStyle1', sections[1].subMenu.map((item, index) => ({
     ...item, linkGroups: links('About our approach', '/about'),
     slug: ['accounting', 'consulting', 'financial-advisory'][index],
     fullDesc: `<p>${item.shortDesc} We start by agreeing on what you want to understand and which decisions are coming up.</p>`,
     customFields: [{ name: 'format', label: 'Format', value: 'Remote or in person' }],
   })));
-  collection('insights', 20, 'Insights', 'blog', [{
+  collection(routes, data, 'insights', 20, 'Insights', 'blogStyle1', [{
     id: 21, slug: 'monthly-review', catId: 22, catTitle: 'Practice notes',
     title: 'What to bring to a monthly review', subTitle: 'Practice notes',
     shortDesc: 'Start with the decisions that need your attention this month.',

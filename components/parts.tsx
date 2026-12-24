@@ -2,9 +2,10 @@
  * The small building blocks every section, page and entry uses. All texts come from the website's content; a block
  * with nothing to show renders nothing.
  */
+import { externalLinks, linkProps } from '@/lib/links';
 import type { CSSProperties } from 'react';
 import type { Json, Site } from '@/lib/snapshot';
-import { href, image, isExternal, plain, safeHtml, text } from '@/lib/content';
+import { href, image, plain, safeHtml, text } from '@/lib/content';
 
 /** A section's heading: eyebrow (subTitle), title, lead (shortDesc). */
 export function Heading({ item, level = 2, center = false }: { item: Json; level?: 1 | 2; center?: boolean }) {
@@ -24,7 +25,7 @@ export function Heading({ item, level = 2, center = false }: { item: Json; level
 
 /** The owner's formatted text (descriptions), as the website shows it. */
 export function Rich({ html, className = 'prose' }: { html: unknown; className?: string }) {
-  const safe = safeHtml(html);
+  const safe = externalLinks(safeHtml(html));
   return safe ? <div className={className} dangerouslySetInnerHTML={{ __html: safe }} /> : null;
 }
 
@@ -39,7 +40,7 @@ export function Buttons({ groups, site, className = '' }: { groups: unknown; sit
       {links.map((link, i) => {
         const target = href(link.url, site.prefix);
         return (
-          <a key={i} className={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={target} rel={isExternal(target) ? 'noopener' : undefined}>
+          <a key={i} className={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} {...linkProps(target)}>
             {link.title}
           </a>
         );

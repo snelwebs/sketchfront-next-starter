@@ -1,0 +1,16 @@
+{
+  "name": "@sketchfront/next-saas",
+  "version": "1.1.0",
+  "type": "module",
+  "files": [
+    "*.tsx",
+    "styles.css",
+    "section-contracts.json"
+  ],
+  "sketchfront": {
+    "framework": "nextjs",
+    "templateApi": 1,
+    "businessType": "saas",
+    "label": "SaaS"
+  }
+}

@@ -4,13 +4,14 @@
  * pages and the copyright line. Same as the Hugo starter's parts/footer-data.html.
  */
 import type { Json, Site } from '@/lib/snapshot';
+import { template } from '@/lib/templates/active';
 import { href, pageHref, text } from '@/lib/content';
 
 const KIND: Record<string, string> = { page: 'page', 'sub-page': 'page', collection: 'collection', 'collection-category': 'category' };
 
 export type Link = { title: string; address: string };
 export type FooterData = {
-  title: string; subtitle: string; text: unknown; name: string; logo: string; home: string;
+  title: string; subtitle: string; text: unknown; name: string; logo: string; darkLogo: string; home: string;
   pages: Link[]; email: string; phone: string; address: string;
   social: { name: string; url: string }[]; legal: Link[]; copyright: string;
 };
@@ -33,6 +34,7 @@ export function footerData(site: Site): FooterData {
     text: footer.shortDesc,
     name,
     logo: text(s.siteLogo),
+    darkLogo: template.siteBranding ? text(s.siteLogoDark) : '',
     home: pageHref(site.prefix || '/'),
     pages,
     email: text(s.siteEmail),
