@@ -209,6 +209,17 @@ to Pages", framework preset None, and set `SITE_URL` there).
 
 Preview Accounting, Consulting, Financial Advisory and Yoga Studio on shared sample content, or select a package for an existing website. See [the package guide](docs/TEMPLATE_PACKAGES.md) for preview URLs, selection, palette overrides and installation.
 
+## AI skills
+
+The starter includes skills for AI coding assistants in `.agents/skills/`: `sketchfront-design`, `design-section`,
+`create-template-package` and `review-template`. Codex, Mistral Vibe and Cursor read that folder; Claude Code reads the
+links in `.claude/skills/`. Mistral Vibe loads them once you trust the project folder. Ask for what you need ("design a
+new testimonials section"), or name a skill. With another assistant, ask it to read `AGENTS.md` first.
+
+On Windows, turn on Developer Mode and run `git config --global core.symlinks true` before you clone, or copy
+`.agents/skills` to `.claude/skills`. `sketchfront-design` is adapted from other authors' work; its `NOTICE.md` has the
+sources and licences.
+
 ## Licence
 
 MIT: you may use, change and share your copy, also for client websites. See [LICENSE](LICENSE).
